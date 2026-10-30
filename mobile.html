@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="IurisNote Satelite">
+  <meta name="theme-color" content="#000000">
+  <title>IurisNote · Satélite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#000;--surface:#0a0a0a;--card:#111;--border:rgba(255,255,255,.07);
+      --text:#e8e8e8;--dim:#555;--gold:#D4AF37;--rose:#f43f5e;--emerald:#10b981;
+      --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)
+    }
+    html,body{height:100%;width:100%;background:var(--bg);color:var(--text);
+      font-family:'Plus Jakarta Sans',-apple-system,sans-serif;
+      -webkit-tap-highlight-color:transparent;overflow:hidden;touch-action:manipulation}
+    #app{display:flex;flex-direction:column;height:100dvh;
+      padding:calc(var(--safe-top) + 8px) 16px calc(var(--safe-bottom) + 8px);gap:10px}
+    #header{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .brand{display:flex;align-items:center;gap:8px}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(212,175,55,.6)}
+    #header h1{font-size:15px;font-weight:700;letter-spacing:.3px}
+    #header h1 span{color:var(--gold)}
+    .btn-stealth{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
+      background:var(--card);color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .ms-icon{font-family:'Material Symbols Outlined';font-size:18px;color:inherit}
+    #class-info{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;flex-shrink:0}
+    #class-display{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+    #class-topic{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #config-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-shrink:0}
+    .cg{display:flex;flex-direction:column;gap:4px}
+    .cg.full{grid-column:1/-1}
+    .cl{font-size:10px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+    .cs,.ci{background:var(--card);border:1px solid var(--border);border-radius:10px;
+      padding:8px 10px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:13px;font-weight:500;outline:none;width:100%;-webkit-appearance:none}
+    #wc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
+    #timer{font-size:48px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:2px;line-height:1}
+    #timer.rec{color:var(--rose)}
+    #timer.pau{color:var(--gold);opacity:.6}
+    #sts{font-size:12px;font-weight:500;color:var(--dim);display:flex;align-items:center;gap:6px}
+    #sd{width:7px;height:7px;border-radius:50%;background:#333;transition:all .3s}
+    #sd.rec{background:var(--rose);box-shadow:0 0 8px rgba(244,63,94,.7);animation:pd 1.2s ease-in-out infinite}
+    #sd.pau{background:var(--gold)}
+    @keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+    #wb{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;width:100%;max-width:280px}
+    .bar{width:4px;border-radius:3px;background:rgba(212,175,55,.2);min-height:4px;transition:height .1s}
+    .bar.active{background:var(--gold)}
+    #fsb{font-size:11px;color:var(--dim);font-weight:500}
+    #controls{display:flex;align-items:center;justify-content:center;gap:16px;flex-shrink:0;padding:4px 0}
+    .cb{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;
+      border:none;background:none;padding:4px;-webkit-tap-highlight-color:transparent}
+    .cb:active{opacity:.6}
+    .cb:disabled{opacity:.2;pointer-events:none}
+    .ir{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-family:'Material Symbols Outlined';font-size:24px;transition:all .2s}
+    .bl{font-size:10px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+    #br .ir{width:72px;height:72px;font-size:30px;background:var(--rose);color:#fff;
+      box-shadow:0 0 0 8px rgba(244,63,94,.15),0 8px 24px rgba(244,63,94,.4)}
+    #br.rec .ir{background:#1a1a1a;border:2px solid var(--rose);color:var(--rose)}
+    #bp .ir{background:var(--card);border:1px solid var(--border);color:var(--gold)}
+    #bs .ir{background:var(--card);border:1px solid var(--border);color:var(--dim)}
+    #ns{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;flex-shrink:0}
+    #nh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    #nhl{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+    .ms-sm{font-family:'Material Symbols Outlined';font-size:15px;color:var(--emerald)}
+    .tbs{display:flex;gap:5px}
+    .tb{padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .tb:active{opacity:.6}
+    .tt{background:rgba(244,63,94,.2);color:#f87171}
+    .te{background:rgba(212,175,55,.2);color:var(--gold)}
+    .ta{background:rgba(99,102,241,.2);color:#a5b4fc}
+    #nq{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      padding:8px 10px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:13px;resize:none;outline:none;line-height:1.5;height:70px}
+    #nq:focus{border-color:rgba(16,185,129,.3)}
+    #fa{display:flex;gap:8px;flex-shrink:0}
+    .ab{flex:1;padding:13px;border-radius:14px;border:none;font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;
+      justify-content:center;gap:6px;transition:all .15s}
+    .ab:active{transform:scale(.97)}
+    .ms-ab{font-family:'Material Symbols Outlined';font-size:18px}
+    #bss{background:var(--gold);color:#000;flex:2}
+    #bss:disabled{background:#1a1a1a;color:#333;pointer-events:none}
+    #bom{background:var(--card);border:1px solid var(--border);color:var(--dim)}
+    #so{position:fixed;inset:0;background:#000;z-index:9999;display:none;
+      flex-direction:column;align-items:center;justify-content:center;gap:12px}
+    #so.active{display:flex}
+    #st{font-size:56px;font-weight:700;color:#181818;font-variant-numeric:tabular-nums;letter-spacing:3px}
+    #sdot{width:6px;height:6px;border-radius:50%;background:#181818;animation:pd 1.5s ease-in-out infinite}
+    #sh{font-size:11px;color:#181818;font-weight:500}
+    #toast{position:fixed;bottom:calc(var(--safe-bottom) + 80px);left:50%;
+      transform:translateX(-50%) translateY(20px);background:var(--card);
+      border:1px solid var(--border);border-radius:12px;padding:10px 18px;
+      font-size:13px;font-weight:500;white-space:nowrap;opacity:0;
+      transition:all .25s cubic-bezier(.34,1.56,.64,1);z-index:1000;pointer-events:none}
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    #toast.ok{border-color:rgba(16,185,129,.4);color:var(--emerald)}
+    #toast.err{border-color:rgba(244,63,94,.4);color:var(--rose)}
+  </style>
+</head>
+<body>
+<div id="so" onclick="exitStealth()">
+  <div id="st">00:00:00</div>
+  <div id="sdot"></div>
+  <div id="sh">Toca para salir del modo oculto</div>
+</div>
+<div id="toast"></div>
+<div id="app">
+  <div id="header">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <h1>IurisNote <span>Satélite</span></h1>
+    </div>
+    <button class="btn-stealth" onclick="enterStealth()">
+      <span class="ms-icon">visibility_off</span>
+    </button>
+  </div>
+  <div id="class-info">
+    <div id="class-display">Sin selección</div>
+    <div id="class-topic">Configura asignatura, unidad y clase</div>
+  </div>
+  <div id="config-panel">
+    <div class="cg full">
+      <div class="cl">Asignatura</div>
+      <select class="cs" id="sel-course" onchange="updateInfo()">
+        <option value="ciudadania-interculturalidad">Ciudadanía e Interculturalidad</option>
+        <option value="constitucional-2">Derecho Constitucional II</option>
+        <option value="penal-general-2">Derecho Penal General II</option>
+        <option value="procesal-civil-2">Derecho Procesal Civil II</option>
+        <option value="acto-juridico">Acto Jurídico</option>
+        <option value="aed">AED</option>
+        <option value="fundamentales-interp">Derechos Fundamentales</option>
+        <option value="conciliacion-arbitraje">Arbitraje y Conciliación</option>
+      </select>
+    </div>
+    <div class="cg">
+      <div class="cl">Unidad</div>
+      <select class="cs" id="sel-unit" onchange="updateInfo()">
+        <option value="1">Unidad 1</option>
+        <option value="2" selected>Unidad 2</option>
+        <option value="3">Unidad 3</option>
+      </select>
+    </div>
+    <div class="cg">
+      <div class="cl">Clase N°</div>
+      <input class="ci" type="number" id="inp-class" min="1" max="30" value="1" onchange="updateInfo()">
+    </div>
+  </div>
+  <div id="wc">
+    <div id="timer">00:00:00</div>
+    <div id="sts"><div id="sd"></div><span id="sl">Listo para grabar</span></div>
+    <div id="wb"></div>
+    <div id="fsb">—</div>
+  </div>
+  <div id="controls">
+    <button class="cb" id="bp" disabled onclick="togglePause()">
+      <div class="ir">pause</div><span class="bl">Pausar</span>
+    </button>
+    <button class="cb" id="br" onclick="startRecord()">
+      <div class="ir">radio_button_checked</div><span class="bl" id="rl">Grabar</span>
+    </button>
+    <button class="cb" id="bs" disabled onclick="stopRec()">
+      <div class="ir">stop</div><span class="bl">Detener</span>
+    </button>
+  </div>
+  <div id="ns">
+    <div id="nh">
+      <div id="nhl"><span class="ms-sm">edit_note</span> Notas rápidas</div>
+      <div class="tbs">
+        <button class="tb tt" onclick="insertTag('TAREA: ')">+TAREA</button>
+        <button class="tb te" onclick="insertTag('EXAMEN: ')">+EXAM</button>
+        <button class="tb ta" onclick="insertTag('ART\u00cdCULO: ')">+ART</button>
+      </div>
+    </div>
+    <textarea id="nq" placeholder="Anota lo que necesites durante la clase..."></textarea>
+  </div>
+  <div id="fa">
+    <button class="ab" id="bom" onclick="openPortal()">
+      <span class="ms-ab">open_in_new</span>
+    </button>
+    <button class="ab" id="bss" disabled onclick="syncPortal()">
+      <span class="ms-ab">sync</span> Guardar y Sincronizar
+    </button>
+  </div>
+</div>
+<script>
+var COURSES = {
+  'ciudadania-interculturalidad': 'Ciudadan\u00eda e Interculturalidad',
+  'constitucional-2': 'Derecho Constitucional II',
+  'penal-general-2': 'Derecho Penal General II',
+  'procesal-civil-2': 'Derecho Procesal Civil II',
+  'acto-juridico': 'Acto Jur\u00eddico',
+  'aed': 'AED',
+  'fundamentales-interp': 'Derechos Fundamentales',
+  'conciliacion-arbitraje': 'Arbitraje y Conciliaci\u00f3n'
+};
+var S = { rec: false, pau: false, mr: null, chunks: [], blob: null, timer: null, anim: null, secs: 0, ctx: null, an: null };
+
+var wbEl = document.getElementById('wb');
+for (var i = 0; i < 22; i++) { var b = document.createElement('div'); b.className = 'bar'; wbEl.appendChild(b); }
+var bars = wbEl.querySelectorAll('.bar');
+
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60; return pad(h) + ':' + pad(m) + ':' + pad(ss); }
+function fmtB(b) { return b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(2) + ' MB'; }
+function toast(msg, cls) { var el = document.getElementById('toast'); el.textContent = msg; el.className = 'show ' + (cls || ''); setTimeout(function() { el.className = ''; }, 3000); }
+function updateInfo() {
+  var c = document.getElementById('sel-course').value;
+  var u = document.getElementById('sel-unit').value;
+  var n = document.getElementById('inp-class').value;
+  document.getElementById('class-display').textContent = (COURSES[c] || c) + ' \u00b7 Unidad ' + u + ' \u00b7 Clase ' + n;
+  document.getElementById('class-topic').textContent = 'iPhone Sat\u00e9lite \u00b7 Grabaci\u00f3n de Campo';
+}
+updateInfo();
+
+setInterval(function() {
+  if (!S.rec || S.pau) {
+    bars.forEach(function(b, i) {
+      b.classList.remove('active');
+      b.style.height = (4 + Math.sin(Date.now() / 800 + i * 0.5) * 4) + 'px';
+    });
+  }
+}, 80);
+
+function startRecord() {
+  if (S.rec) return;
+  navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, sampleRate: 44100, channelCount: 1 }
+  }).then(function(stream) {
+    S.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    S.an = S.ctx.createAnalyser();
+    S.an.fftSize = 256;
+    S.ctx.createMediaStreamSource(stream).connect(S.an);
+    var da = new Uint8Array(S.an.frequencyBinCount);
+    function draw() {
+      if (!S.rec || S.pau) return;
+      S.anim = requestAnimationFrame(draw);
+      S.an.getByteFrequencyData(da);
+      var step = Math.floor(da.length / 22);
+      bars.forEach(function(b, i) { b.classList.add('active'); b.style.height = (4 + (da[i * step] || 0) / 255 * 38) + 'px'; });
+    }
+    var mt = MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' :
+              MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+    S.chunks = [];
+    S.mr = new MediaRecorder(stream, { mimeType: mt });
+    S.mr.ondataavailable = function(e) {
+      if (e.data.size > 0) S.chunks.push(e.data);
+      var tot = S.chunks.reduce(function(a, c) { return a + c.size; }, 0);
+      document.getElementById('fsb').textContent = fmtB(tot);
+    };
+    S.mr.onstop = function() {
+      S.blob = new Blob(S.chunks, { type: mt });
+      document.getElementById('bss').disabled = false;
+      toast('Grabaci\u00f3n lista (' + fmtB(S.blob.size) + ')', 'ok');
+    };
+    S.mr.start(2000);
+    S.rec = true; S.pau = false; S.secs = 0;
+    S.timer = setInterval(function() {
+      if (!S.pau) {
+        S.secs++;
+        document.getElementById('timer').textContent = fmt(S.secs);
+        document.getElementById('st').textContent = fmt(S.secs);
+      }
+    }, 1000);
+    draw();
+    setRecUI(true);
+    if ('wakeLock' in navigator) navigator.wakeLock.request('screen').catch(function() {});
+  }).catch(function(err) { toast('Error micr\u00f3fono: ' + err.message, 'err'); });
+}
+
+function togglePause() {
+  if (!S.rec) return;
+  if (S.pau) {
+    S.mr.resume(); S.pau = false;
+    document.getElementById('sd').className = 'rec';
+    document.getElementById('sl').textContent = 'Grabando...';
+    document.getElementById('timer').className = 'rec';
+    document.getElementById('bp').querySelector('.bl').textContent = 'Pausar';
+    document.getElementById('bp').querySelector('.ir').textContent = 'pause';
+  } else {
+    S.mr.pause(); S.pau = true;
+    document.getElementById('sd').className = 'pau';
+    document.getElementById('sl').textContent = 'Pausado';
+    document.getElementById('timer').className = 'pau';
+    cancelAnimationFrame(S.anim);
+    bars.forEach(function(b) { b.classList.remove('active'); b.style.height = '4px'; });
+    document.getElementById('bp').querySelector('.bl').textContent = 'Reanudar';
+    document.getElementById('bp').querySelector('.ir').textContent = 'play_arrow';
+  }
+}
+
+function stopRec() {
+  if (!S.rec) return;
+  S.mr.stop();
+  S.mr.stream.getTracks().forEach(function(t) { t.stop(); });
+  clearInterval(S.timer);
+  cancelAnimationFrame(S.anim);
+  if (S.ctx) { S.ctx.close(); S.ctx = null; }
+  S.rec = false; S.pau = false;
+  setRecUI(false);
+  document.getElementById('sd').className = '';
+  document.getElementById('sl').textContent = 'Grabaci\u00f3n detenida';
+  document.getElementById('timer').className = '';
+  bars.forEach(function(b) { b.classList.remove('active'); b.style.height = '4px'; });
+}
+
+function setRecUI(on) {
+  var br = document.getElementById('br'), bp = document.getElementById('bp'), bst = document.getElementById('bs');
+  if (on) {
+    br.classList.add('rec');
+    br.querySelector('.ir').textContent = 'fiber_manual_record';
+    document.getElementById('rl').textContent = 'Grabando';
+    bp.disabled = false; bst.disabled = false;
+    document.getElementById('timer').className = 'rec';
+    document.getElementById('sd').className = 'rec';
+    document.getElementById('sl').textContent = 'Grabando...';
+  } else {
+    br.classList.remove('rec');
+    br.querySelector('.ir').textContent = 'radio_button_checked';
+    document.getElementById('rl').textContent = 'Grabar';
+    bp.disabled = true; bst.disabled = true;
+  }
+}
+
+function syncPortal() {
+  if (!S.blob) { toast('Primero detiene la grabaci\u00f3n', 'err'); return; }
+  var cId = document.getElementById('sel-course').value;
+  var u = parseInt(document.getElementById('sel-unit').value);
+  var cn = parseInt(document.getElementById('inp-class').value);
+  var notes = document.getElementById('nq').value.trim();
+  var btn = document.getElementById('bss');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="ms-ab">hourglass_top</span> Guardando...';
+  var r = new FileReader();
+  r.readAsDataURL(S.blob);
+  r.onload = function() {
+    var ext = S.blob.type.indexOf('mp4') > -1 ? 'm4a' : 'webm';
+    fetch('/api/iurisnote/save-audio', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ courseId: cId, unit: u, classNum: cn, audioData: r.result, format: ext })
+    }).then(function(res) { return res.json(); }).then(function(j) {
+      localStorage.setItem('iurisnote_sat_' + cId + '_u' + u + '_c' + cn,
+        JSON.stringify({ cId: cId, u: u, cn: cn, notes: notes, saved: j.saved, path: j.path || '', at: new Date().toISOString() }));
+      var url = URL.createObjectURL(S.blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'Unidad ' + u + ' - Clase ' + cn + '.' + ext; a.click();
+      URL.revokeObjectURL(url);
+      toast('Sincronizado y descargado', 'ok');
+      btn.innerHTML = '<span class="ms-ab">check_circle</span> Sincronizado';
+    }).catch(function(e) {
+      var url = URL.createObjectURL(S.blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'Unidad ' + u + ' - Clase ' + cn + '.' + ext; a.click();
+      URL.revokeObjectURL(url);
+      toast('Descargado localmente (sin servidor)', 'ok');
+      btn.innerHTML = '<span class="ms-ab">download</span> Descargado';
+    });
+  };
+}
+
+function enterStealth() {
+  if (!S.rec) { toast('Inicia la grabaci\u00f3n primero', 'err'); return; }
+  document.getElementById('so').classList.add('active');
+}
+function exitStealth() { document.getElementById('so').classList.remove('active'); }
+
+function insertTag(t) {
+  var ta = document.getElementById('nq');
+  var p = ta.selectionStart;
+  var pre = ta.value.substring(0, p);
+  var post = ta.value.substring(p);
+  var nl = pre.length > 0 && pre[pre.length - 1] !== '\n' ? '\n' : '';
+  ta.value = pre + nl + t + post;
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = p + nl.length + t.length;
+}
+
+function openPortal() { window.open('/', '_blank'); }
+</script>
+</body>
+</html>

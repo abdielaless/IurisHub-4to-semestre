@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="IurisHub"/>
+<meta name="theme-color" content="#0B0E14"/>
+<link rel="apple-touch-icon" href="assets/unsa_logo.png"/>
+<title>Iuris Hub | LexAcademy - Portal Estudiantil</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0B0E14",
+            "surface-dim": "#07090E",
+            "surface-card": "#121824",
+            "surface-card-hover": "#1A2234",
+            "surface-high": "#222D44",
+            "primary": "#D4AF37",
+            "primary-container": "#F2CA50",
+            "on-primary": "#0B0E14",
+            "secondary": "#76869E",
+            "gold-champagne": "#F3E5AB",
+            "gold-dim": "rgba(212, 175, 55, 0.15)",
+            "slate-border": "rgba(118, 134, 158, 0.15)",
+            "slate-accent": "#76869E",
+            "emerald-accent": "#10b981",
+            "indigo-accent": "#6366f1",
+            "coral-accent": "#f43f5e"
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif', 'Georgia'],
+            display: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('lexhub-theme');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch(e) {}
+  })();
+</script>
+<style>
+    @layer base {
+      body {
+        background-color: var(--bg-primary, #0B0E14);
+        color: var(--text-main, #e2e8f0);
+      }
+      ::-webkit-scrollbar { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans antialiased selection:bg-amber-400 selection:text-slate-950 relative overflow-x-hidden min-h-screen">
+<!-- Glows de iluminación sutil Juris Obsidian -->
+<div class="fixed top-0 left-48 w-[650px] h-[550px] bg-amber-500/8 rounded-full blur-[160px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-10 right-20 w-[600px] h-[600px] bg-slate-700/10 rounded-full blur-[180px] pointer-events-none -z-10"></div>
+<div class="fixed top-1/2 left-1/3 w-[450px] h-[450px] bg-amber-600/5 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+<!-- Sidebar Lateral -->
+<aside class="fixed left-0 top-0 h-screen w-72 bg-[#0B0E14]/90 backdrop-blur-2xl z-50 flex flex-col justify-between border-r border-slate-800/60 shadow-[4px_0_30px_rgba(0,0,0,0.7)]">
+<div class="flex flex-col">
+<!-- Logo header con opción de cambio -->
+<div class="h-24 px-6 flex items-center justify-between border-b border-slate-800/60 bg-[#121824]/40">
+<div class="flex items-center gap-3.5">
+<div class="relative group">
+<img alt="UNSA Logo" class="h-10 w-10 rounded-xl object-contain ring-1 ring-amber-400/40 p-1 bg-gradient-to-br from-amber-500/15 to-white/10 shadow-md transition-all group-hover:scale-105" src="assets/unsa_logo.png"/>
+<button class="absolute -bottom-1.5 -right-1.5 bg-slate-800 text-amber-300 hover:text-amber-200 p-0.5 rounded-full ring-1 ring-slate-700 shadow flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px]" title="Cambiar logo de cátedra">
+<span class="material-symbols-outlined text-[13px]">sync_alt</span>
+</button>
+</div>
+<div class="flex flex-col">
+<span class="font-serif font-bold text-[16px] leading-tight text-white tracking-tight flex items-center gap-1.5 whitespace-nowrap">
+              IurisHub
+              <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+</span>
+<span class="text-[10px] font-semibold uppercase tracking-widest text-amber-400/90 font-mono" id="brand-tagline">Juris Obsidian · 4to Sem</span>
+</div>
+</div>
+<button class="text-slate-400 hover:text-amber-300 text-xs px-2 py-1 rounded-lg border border-slate-800 hover:border-amber-400/30 transition-all flex items-center gap-1 bg-slate-900/40" title="Personalizar logotipo">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+</button>
+</div>
+<!-- Navegación principal -->
+<div class="px-4 py-5">
+<p class="px-3 mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+<span>Jurisprudencia &amp; Estudio</span>
+<span class="material-symbols-outlined text-[14px] text-amber-400/80">auto_stories</span>
+</p>
+<nav class="flex flex-col gap-1.5" id="sidebar-nav">
+<a class="nav-item active flex items-center justify-between px-3.5 py-2.5 rounded-xl text-amber-300 font-semibold bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-transparent border-l-4 border-amber-400 shadow-sm transition-all" data-view="dashboard" href="#dashboard">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-amber-400">menu_book</span>
+<span class="text-sm tracking-wide">Cátedras</span>
+</div>
+<span class="text-[10px] bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">6 activas</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" data-view="search" href="#search">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-amber-400 transition-colors">gavel</span>
+<span class="text-sm">Buscador Normativo</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" data-view="cases" href="#cases">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-amber-400 transition-colors">account_balance</span>
+<span class="text-sm">Jurisprudencia</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" data-view="flashcards" href="#flashcards">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-indigo-400 transition-colors">balance</span>
+<span class="text-sm">Casos Clínicos &amp; Simulaciones</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" data-view="library" href="#library">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-amber-400 transition-colors">local_library</span>
+<span class="text-sm">Biblioteca (Libros)</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" data-view="reader" href="#reader">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-emerald-400 transition-colors">edit_note</span>
+<span class="text-sm">Apuntes &amp; Clases</span>
+</a>
+<a class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" data-view="live-note" href="#live-note">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-rose-400 group-hover:text-rose-300 transition-colors">mic</span>
+<span class="text-sm">IurisNote (En Vivo)</span>
+</div>
+<span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> REC
+</span>
+</a>
+<a class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" href="#" onclick="window.openOralExamSimulator('constitucional-2', null, 'study-guide'); return false;">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-amber-400 transition-colors">local_library</span>
+<span class="text-sm">Zona de Estudio</span>
+</div>
+<span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">IA 0 Tokens</span>
+</a>
+<a class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group" data-view="calendar" href="#calendar">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-rose-400 transition-colors">calendar_month</span>
+<span class="text-sm">Calendario Académico</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-rose-500"></span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Widget Selector de Tema en Sidebar -->
+<div class="p-3.5 border-t border-slate-800/70 bg-slate-900/40">
+  <button id="sidebar-theme-toggle-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium border border-slate-800 hover:border-amber-400/40 bg-slate-900/70 hover:bg-slate-800/80 text-slate-300 hover:text-white transition-all group shadow-sm" title="Alternar Modo Claro / Oscuro (Alt+T)">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[19px] text-amber-400 group-hover:rotate-45 transition-transform duration-300" id="sidebar-theme-icon">light_mode</span>
+      <span class="font-semibold" id="sidebar-theme-text">Modo Claro</span>
+    </div>
+    <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-800/90 text-amber-300 border border-slate-700/50" id="sidebar-theme-badge">Oscuro</span>
+  </button>
+</div>
+</aside>
+<!-- Contenedor Principal con margen para sidebar -->
+<div class="pl-72 min-h-screen flex flex-col w-full">
+<!-- Header Superior Flotante -->
+<header class="sticky top-0 z-40 h-20 bg-slate-900/80 backdrop-blur-xl border-b border-slate-800/80 px-8 flex items-center justify-between shadow-[0_4px_25px_rgba(0,0,0,0.3)] w-full">
+<div class="flex items-center gap-4 flex-1 max-w-2xl">
+<div class="relative w-full" id="global-search-container">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input id="global-search-input" class="w-full bg-slate-950/70 border border-slate-700/60 rounded-xl pl-11 pr-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400/80 focus:ring-2 focus:ring-amber-400/20 transition-all shadow-inner" placeholder="Buscar artículos del Código Civil, fallos, doctrinas o apuntes..." type="text" autocomplete="off"/>
+<kbd class="absolute right-3 top-1/2 -translate-y-1/2 hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold text-slate-400 bg-slate-800/80 border border-slate-700 rounded-md">⌘K</kbd>
+<div id="search-results-dropdown" class="absolute top-full left-0 right-0 mt-2 bg-slate-900/95 backdrop-blur-xl border border-slate-700/80 rounded-xl shadow-2xl hidden z-50 flex flex-col max-h-[400px] overflow-y-auto"></div>
+</div>
+</div>
+<div class="flex items-center gap-3.5">
+<button type="button" onclick="window.openOralExamSimulator('constitucional-2', null, 'study-guide')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-amber-500/40 bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-amber-600/20 hover:from-amber-500/30 hover:to-amber-600/30 text-amber-300 font-semibold text-xs transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:scale-[1.03]" title="Abrir Zona de Estudio (Simulador Oral & Guías NotebookLM)">
+  <span class="material-symbols-outlined text-[17px] text-amber-400">local_library</span>
+  <span class="hidden sm:inline">Zona de Estudio</span>
+  <span class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">IA</span>
+</button>
+<div class="hidden xl:flex items-center gap-2 bg-gradient-to-r from-amber-500/15 to-indigo-500/15 px-3.5 py-1.5 rounded-xl border border-amber-500/30 shadow-sm">
+<span class="material-symbols-outlined text-amber-400 text-[18px]">school</span>
+<span class="text-xs font-semibold text-amber-200">Ciclo 2026-I · 2do Año (4to Semestre)</span>
+</div>
+
+<!-- Switcher de Tema (Modo Claro / Oscuro) -->
+<button id="theme-toggle-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-700/70 bg-slate-800/60 hover:bg-slate-700/80 text-amber-300 hover:text-amber-200 transition-all shadow-sm group hover:scale-[1.03]" title="Alternar Modo Claro / Oscuro (Alt+T)">
+  <span class="material-symbols-outlined text-[19px] transition-transform duration-300 group-hover:rotate-45" id="theme-toggle-icon">light_mode</span>
+  <span class="text-xs font-semibold hidden md:inline" id="theme-toggle-label">Modo Claro</span>
+</button>
+
+<div class="h-8 w-px bg-slate-800 mx-1"></div>
+<!-- Perfil con opción de subir/cambiar foto -->
+<div class="flex items-center gap-3 pl-1">
+<div class="text-right hidden sm:block">
+<div class="flex items-center justify-end gap-1.5">
+<p class="text-sm font-bold text-slate-100 leading-tight">Abdiel Aless</p>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400" title="En línea"></span>
+</div>
+<p class="text-xs text-amber-400/90 font-medium">Estudiante de Derecho · Facultad de Derecho</p>
+</div>
+<div class="relative group cursor-pointer" title="Cambiar foto (guarda tu imagen como portal/assets/profile.jpg)">
+<img src="assets/profile.jpg" alt="Foto de perfil" class="w-10 h-10 rounded-full object-cover shadow-md ring-2 ring-amber-400/60" onerror="this.outerHTML='<div class=&quot;w-10 h-10 rounded-full bg-amber-500 text-slate-900 flex items-center justify-center font-bold font-display shadow-md ring-2 ring-amber-400/60&quot;>AA</div>'" />
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full flex-1" id="main-app">
+  <div class="view-container w-full h-full" id="view-container">
+    <section class="view-section active w-full flex flex-col gap-6 px-8 pt-6 pb-8" id="view-dashboard">
+<!-- Top Welcome Banner Integrado -->
+<!-- Top Welcome Banner Juris Obsidian -->
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#121824] via-[#0B0E14] to-[#161F2E] p-7 md:p-8 border border-amber-500/30 shadow-[0_12px_45px_rgba(0,0,0,0.7)] backdrop-blur-xl flex flex-col">
+  <div class="absolute -right-10 -top-10 w-96 h-96 rounded-full bg-gradient-to-br from-amber-500/20 via-amber-600/10 to-transparent blur-3xl pointer-events-none"></div>
+  <div class="absolute right-12 bottom-2 w-52 h-52 opacity-15 pointer-events-none hidden lg:block">
+    <svg class="w-full h-full text-amber-400" fill="currentColor" viewbox="0 0 100 100">
+      <path d="M48 10h4v25h-4zM25 35h50v4H25zM22 39l-12 30h24L22 39zm56 0L66 69h24L78 39zM15 72h14v4H15zm56 0h14v4H71zM48 35h4v55h-4zM32 90h36v4H32z"></path>
+    </svg>
+  </div>
+  
+  <div class="relative z-10 flex flex-col gap-6 mb-6">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 shadow-sm">
+          <span class="material-symbols-outlined text-[16px]">verified</span>
+          <span class="text-xs font-bold uppercase tracking-wider">Universidad Nacional de San Agustín · Derecho</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-white tracking-tight" id="greeting-title">
+          ¡Buen día, Abdiel!
+        </h1>
+        <p class="text-sm md:text-base text-slate-300 font-medium" id="daily-quote">
+          "La justicia no es una meta abstracta, se construye en cada fallo leído y en cada argumento pulido." — <span class="text-amber-300 font-serif font-semibold">Facultad de Derecho</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-bold text-xs shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all hover:scale-[1.03]" type="button" id="btn-simular-examen">
+          <span class="material-symbols-outlined text-[19px]">local_library</span>
+          <span>Zona de Estudio</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-950/80 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">Simulador &amp; Guías</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner Showcase: Nuevo Modo Lector (Opción B - Juris Obsidian Haute Couture) -->
+  <div class="relative z-10 mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#121824] via-[#0E1420] to-[#161F2E] border border-amber-500/35 p-5 md:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-[0_10px_35px_rgba(0,0,0,0.6)] backdrop-blur-xl group">
+    <!-- Top gold highlight hairline -->
+    <div class="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+    <!-- Ambient subtle radial glow inside card -->
+    <div class="absolute -right-16 -top-16 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex items-start sm:items-center gap-4">
+      <!-- Icon with metallic glow -->
+      <div class="relative shrink-0 group/icon">
+        <div class="absolute -inset-1 bg-gradient-to-br from-amber-400/40 to-amber-600/20 rounded-2xl blur-sm opacity-70 group-hover/icon:opacity-100 transition-opacity"></div>
+        <div class="relative w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#0B0E14] border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+          <span class="material-symbols-outlined text-[28px]">auto_stories</span>
+        </div>
+      </div>
+
+      <!-- Textual block -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h4 class="font-serif font-bold text-white text-base sm:text-lg tracking-tight">
+            Lector Ejecutivo de Cátedras
+          </h4>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1A2234] border border-amber-400/40 text-[10px] font-mono font-bold text-amber-300 shadow-inner">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            JURIS OBSIDIAN
+          </span>
+        </div>
+        <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+          Navegación instantánea en 7 bloques oficiales, diagramas dogmáticos ASCII con botón de copiado y callouts de doctrina autorizada.
+        </p>
+        <!-- Feature pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200/90 bg-amber-500/10 px-2.5 py-0.5 rounded-lg border border-amber-500/20">
+            <span class="material-symbols-outlined text-[13px] text-amber-400">view_timeline</span>
+            7 Bloques Oficiales
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200/90 bg-amber-500/10 px-2.5 py-0.5 rounded-lg border border-amber-500/20">
+            <span class="material-symbols-outlined text-[13px] text-amber-400">schema</span>
+            Diagramas ASCII
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200/90 bg-amber-500/10 px-2.5 py-0.5 rounded-lg border border-amber-500/20">
+            <span class="material-symbols-outlined text-[13px] text-amber-400">auto_stories</span>
+            Doctrina &amp; Citas Exactas
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action button -->
+    <div class="relative z-10 shrink-0 self-start sm:self-center">
+      <button class="group/btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-bold text-xs shadow-[0_0_20px_rgba(212,175,55,0.35)] transition-all duration-200 hover:scale-[1.03] flex items-center gap-2" data-goto="reader">
+        <span>Explorar Cátedras</span>
+        <span class="material-symbols-outlined text-[18px] group-hover/btn:translate-x-0.5 transition-transform">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Accesos Jurídicos Directos (Estilo Juris Codex) -->
+  <div class="relative z-10 mb-6">
+    <h3 class="text-xs font-bold text-amber-400/90 mb-3 flex items-center gap-2 uppercase tracking-wider font-mono">
+      <span class="material-symbols-outlined text-[16px] text-amber-400">menu_book</span>
+      Códigos &amp; Fuentes Positivas
+    </h3>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <!-- Item 1 -->
+      <a href="https://lpderecho.pe/constitucion-politica-peru-actualizada/" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#0B0E14]/80 border border-slate-700/60 hover:bg-[#1A2234] hover:border-amber-400/60 transition-all group shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-amber-900/30 text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform border border-amber-500/20">
+           <span class="material-symbols-outlined text-[16px]">account_balance</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-bold text-white leading-tight group-hover:text-amber-300 transition-colors">Constitución Política</p>
+        </div>
+      </a>
+      <!-- Item 2 -->
+      <a href="https://lpderecho.pe/codigo-civil-peruano-realmente-actualizado/" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#0B0E14]/80 border border-slate-700/60 hover:bg-[#1A2234] hover:border-emerald-400/60 transition-all group shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-emerald-900/30 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform border border-emerald-500/20">
+           <span class="material-symbols-outlined text-[16px]">gavel</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-bold text-white leading-tight group-hover:text-emerald-300 transition-colors">Código Civil (P1)</p>
+        </div>
+      </a>
+      <!-- Item 3 -->
+      <a href="https://lpderecho.pe/codigo-civil-peruano-segunda-parte/" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#0B0E14]/80 border border-slate-700/60 hover:bg-[#1A2234] hover:border-emerald-400/60 transition-all group shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-emerald-900/30 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform border border-emerald-500/20">
+           <span class="material-symbols-outlined text-[16px]">gavel</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-bold text-white leading-tight group-hover:text-emerald-300 transition-colors">Código Civil (P2)</p>
+        </div>
+      </a>
+      <!-- Item 4 -->
+      <a href="https://lpderecho.pe/codigo-penal-peruano-actualizado/" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#0B0E14]/80 border border-slate-700/60 hover:bg-[#1A2234] hover:border-rose-400/60 transition-all group shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-rose-900/30 text-rose-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform border border-rose-500/20">
+           <span class="material-symbols-outlined text-[16px]">balance</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-bold text-white leading-tight group-hover:text-rose-300 transition-colors">Código Penal</p>
+        </div>
+      </a>
+      <!-- Item 5 -->
+      <a href="https://lpderecho.pe/ley-conciliacion-ley-26872/" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#0B0E14]/80 border border-slate-700/60 hover:bg-[#1A2234] hover:border-indigo-400/60 transition-all group shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-indigo-900/30 text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform border border-indigo-500/20">
+           <span class="material-symbols-outlined text-[16px]">handshake</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-bold text-white leading-tight group-hover:text-indigo-300 transition-colors">Ley de Conciliación</p>
+        </div>
+      </a>
+      <!-- Item 6 -->
+      <a href="#" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#0B0E14]/80 border border-slate-700/60 hover:bg-[#1A2234] hover:border-cyan-400/60 transition-all group shadow-sm" id="btn-hist-const">
+        <div class="w-8 h-8 rounded-lg bg-cyan-900/30 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform border border-cyan-500/20">
+           <span class="material-symbols-outlined text-[16px]">history_edu</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-bold text-white leading-tight group-hover:text-cyan-300 transition-colors">Constituciones Históricas</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Métricas Rápidas Estudiantiles -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1 relative z-10">
+    <!-- Cátedras -->
+    <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#121824]/90 border border-amber-500/25 backdrop-blur-md hover:border-amber-400/60 transition-all shadow-lg">
+      <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+        <span class="material-symbols-outlined text-[26px]">account_balance</span>
+      </div>
+      <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">Cátedras Activas</p>
+        <p class="text-xl font-bold text-white font-serif">8 Asignaturas</p>
+        <p class="text-xs text-amber-400 font-medium flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> 100% Semestrales (4to Semestre)
+        </p>
+      </div>
+    </div>
+    <!-- Rendimiento -->
+    <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#121824]/60 border border-slate-800/80 backdrop-blur-md transition-colors shadow-lg opacity-60">
+      <div class="w-12 h-12 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center text-slate-500 shrink-0">
+        <span class="material-symbols-outlined text-[26px]">lock</span>
+      </div>
+      <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 font-mono">Promedio General</p>
+        <p class="text-xs text-slate-400 font-medium mt-1">Bloqueado hasta tener sílabos y notas</p>
+      </div>
+    </div>
+    <!-- Próximo Examen / Cronograma de Exámenes Dinámico -->
+    <div id="dashboard-exam-card" class="flex items-center gap-4 p-4 rounded-2xl bg-[#121824]/60 border border-slate-800/80 backdrop-blur-md transition-all shadow-lg opacity-80 group cursor-pointer hover:border-amber-500/50" title="Ver Cronograma de Exámenes">
+      <div id="dashboard-exam-icon-box" class="w-12 h-12 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center text-slate-500 shrink-0 transition-transform group-hover:scale-105">
+        <span class="material-symbols-outlined text-[26px]" id="dashboard-exam-icon">calendar_month</span>
+      </div>
+      <div class="min-w-0 flex-1" id="dashboard-exam-content">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono" id="dashboard-exam-title">Cronograma de Exámenes</p>
+          <span id="dashboard-exam-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30"></span>
+        </div>
+        <div id="dashboard-exam-details">
+          <p class="text-xs text-slate-400 font-medium mt-1" id="dashboard-exam-status">A la espera de confirmación oficial</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Barra de Filtros y Búsqueda -->
+<section class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-slate-900/60 border border-slate-800/80 p-3 rounded-2xl backdrop-blur-md shadow-md">
+<div class="flex flex-wrap items-center gap-2" id="catedras-filters">
+<button class="filter-tab px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-xs shadow-md transition-all" data-filter="all" type="button">
+            Todas las Cátedras (8)
+          </button>
+
+</div>
+<div class="flex items-center gap-2.5 min-w-[280px]">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">tune</span>
+<input class="w-full bg-slate-950/80 border border-slate-700/60 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400/80 focus:ring-1 focus:ring-amber-400 transition-all" id="course-search-input" placeholder="Filtrar por titular, fallo o tema..." type="text"/>
+</div>
+<button class="p-2.5 bg-slate-800/80 hover:bg-slate-800 rounded-xl text-slate-300 hover:text-amber-400 border border-slate-700/60 transition-colors" title="Ordenar cátedras" type="button">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+</button>
+</div>
+</section>
+<!-- Central Grid: Cátedras con Diseño Glassmorphism Vibrante -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="course-grid">
+<!-- Renderizado dinámico -->
+</section>
+<!-- Paneles Inferiores: Tareas & Vencimientos Académicos -->
+<section class="mt-4">
+  <!-- Timeline Tareas & Vencimientos Académicos -->
+  <div class="flex flex-col justify-between rounded-3xl bg-slate-900/80 backdrop-blur-xl p-7 border border-slate-800/90 shadow-xl">
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-800/70">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shadow-lg shadow-amber-500/10">
+            <span class="material-symbols-outlined text-[24px]">assignment_turned_in</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white font-display flex items-center gap-2">
+              Próximas Tareas &amp; Vencimientos Académicos
+            </h3>
+            <p class="text-xs text-slate-400">Actividades, lecturas y evaluaciones detectadas en las cátedras universitarias</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Filtro rápido de intensidad -->
+          <div class="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800/80 text-xs" id="task-filter-intensity">
+            <button class="px-2.5 py-1 rounded-lg text-slate-950 font-bold bg-gradient-to-r from-amber-400 to-amber-500 shadow-sm transition-all task-filter-btn" data-filter="all">Todas</button>
+            <button class="px-2.5 py-1 rounded-lg text-rose-400 hover:bg-rose-950/40 font-semibold transition-all task-filter-btn flex items-center gap-1" data-filter="alta"><span class="w-2 h-2 rounded-full bg-rose-500 inline-block shadow-sm"></span> Roja (Alta)</button>
+            <button class="px-2.5 py-1 rounded-lg text-amber-400 hover:bg-amber-950/40 font-semibold transition-all task-filter-btn flex items-center gap-1" data-filter="media"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block shadow-sm"></span> Amarilla (Media)</button>
+            <button class="px-2.5 py-1 rounded-lg text-emerald-400 hover:bg-emerald-950/40 font-semibold transition-all task-filter-btn flex items-center gap-1" data-filter="baja"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block shadow-sm"></span> Verde (Ligera)</button>
+          </div>
+          
+          <span id="milestones-count-badge" class="text-xs font-bold uppercase tracking-wider text-amber-400/90 bg-amber-400/10 px-3 py-1.5 rounded-xl border border-amber-400/20 shadow-sm">
+            Cargando tareas...
+          </span>
+        </div>
+      </div>
+
+      <!-- Contenedor dinámico de tareas -->
+      <div id="milestones-container" class="space-y-3 pt-1">
+        <div class="flex items-center justify-center p-8 rounded-2xl bg-slate-950/70 border border-slate-800/80 text-center">
+          <div class="flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[40px] text-slate-600 animate-spin">progress_activity</span>
+            <h4 class="text-sm font-bold text-slate-300">Cargando tareas detectadas...</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra inferior con leyenda de intensidad y acceso a calendario -->
+    <div class="pt-5 mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-800/70">
+      <div class="flex items-center gap-4 text-[11px] text-slate-400 flex-wrap">
+        <span class="font-semibold text-slate-300">Escala de Intensidad:</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block shadow-[0_0_6px_rgba(244,63,94,0.6)]"></span> <strong class="text-rose-400">Rojo:</strong> Monografía completa / Exámenes</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-[0_0_6px_rgba(251,191,36,0.6)]"></span> <strong class="text-amber-400">Amarillo:</strong> Controles / Prácticas</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-[0_0_6px_rgba(52,211,153,0.6)]"></span> <strong class="text-emerald-400">Verde:</strong> Lecturas / Investigaciones</span>
+      </div>
+      <a class="inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors group shrink-0" href="#" onclick="document.querySelector('.nav-item[data-view=\'calendar\']')?.click(); return false;">
+        <span>Ver horario de clases completo</span>
+        <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+    </section>
+
+<!-- ================================================================
+             VISTA: BIBLIOTECA (LIBROS PDF)
+             ================================================================ -->
+        <section class="view-section" id="view-library">
+          <div class="cases-container">
+            <div style="margin-bottom: 20px;">
+              <h2 class="section-title">Biblioteca & Doctrina</h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 6px;">
+                Libros y manuales extraídos de tu carpeta de escritorio.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="library-grid">
+              <!-- Renderizado dinámico de libros -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA: CALENDARIO ACADÉMICO
+             ================================================================ -->
+        <section class="view-section" id="view-calendar">
+          <div class="cases-container">
+            <div style="margin-bottom: 20px;">
+              <h2 class="section-title">Horario de Clases</h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 6px;">
+                Semestre 2026-II · 2do Año (4to Semestre)
+              </p>
+            </div>
+            
+            <div id="schedule-container" class="mt-6">
+              <!-- Renderizado dinámico del horario -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA: IURISNOTE (CÁTEDRA EN VIVO - RECREACIÓN HINOTE)
+             ================================================================ -->
+        <section class="view-section w-full flex flex-col gap-6 px-8 pt-6 pb-12" id="view-live-note" style="display:none;">
+          <!-- Encabezado Principal IurisNote -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/90 via-[#121824] to-slate-900/90 border border-amber-400/20 shadow-[0_10px_30px_rgba(0,0,0,0.5)] relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex items-center gap-4 relative z-10">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 via-amber-500/10 to-transparent border border-rose-500/30 flex items-center justify-center shadow-inner">
+                <span class="material-symbols-outlined text-[32px] text-rose-400 animate-pulse">mic</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <h1 class="font-serif font-bold text-2xl text-white tracking-tight">IurisNote · Cátedra en Vivo</h1>
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">AI Live Engine</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1 max-w-xl">
+                  Inspirado en HiNote con rigor jurídico: transcribe en vivo, registra notas simultáneas y al finalizar reorganiza automáticamente en esquemas Cornell, árbol conceptual, artículos legales y Word (.docx).
+                </p>
+              </div>
+            </div>
+
+            <!-- Badges de Estado Rápido -->
+            <div class="flex items-center gap-2 flex-wrap relative z-10">
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800/80 text-amber-300 border border-amber-400/20 flex items-center gap-1.5 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">verified</span> 3 Unidades Semestrales
+              </span>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800/80 text-emerald-300 border border-emerald-400/20 flex items-center gap-1.5 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">gavel</span> Códigos Peruanos
+              </span>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800/80 text-indigo-300 border border-indigo-400/20 flex items-center gap-1.5 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">description</span> Word Verbatim
+              </span>
+            </div>
+          </div>
+
+          <!-- Panel de Configuración de Cátedra (Pre-Grabación) -->
+          <div class="p-5 rounded-2xl bg-[#121824]/80 border border-slate-800/80 shadow-md">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400/90 flex items-center gap-1.5 font-mono">
+                <span class="material-symbols-outlined text-[15px]">settings_voice</span> Datos de la Sesión
+              </span>
+              <span class="text-xs text-slate-400" id="iurisnote-date-indicator">Fecha: Hoy</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Selector de Cátedra -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Asignatura / Cátedra:</label>
+                <select id="iurisnote-course-select" class="w-full bg-[#0B0E14] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-amber-400 transition-colors">
+                  <option value="constitucional-2">Derecho Constitucional II</option>
+                  <option value="penal-general-2">Derecho Penal General II</option>
+                  <option value="procesal-civil-2">Derecho Procesal Civil II</option>
+                  <option value="acto-juridico">Acto Jurídico</option>
+                  <option value="aed">Análisis Económico del Derecho</option>
+                  <option value="fundamentales-interp">Derechos Fundamentales e Interpretación</option>
+                  <option value="conciliacion-arbitraje">Negociación, Arbitraje y Conciliación</option>
+                  <option value="ciudadania-interculturalidad">Ciudadanía e Interculturalidad</option>
+                </select>
+              </div>
+
+              <!-- Selector de Unidad (Regla Estricta: 3 Unidades) -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Unidad Académica (1 - 3):</label>
+                <select id="iurisnote-unit-select" class="w-full bg-[#0B0E14] border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-amber-400 transition-colors">
+                  <option value="1">Unidad 1 (Fundamentos y Parte General)</option>
+                  <option value="2" selected>Unidad 2 (Dogmática y Proceso)</option>
+                  <option value="3">Unidad 3 (Especial y Jurisprudencia)</option>
+                </select>
+              </div>
+
+              <!-- N° de Sesión / Clase -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">N° de Sesión / Clase:</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-xs text-amber-400 font-bold font-mono">Clase</span>
+                  <input type="number" id="iurisnote-class-num" min="1" max="50" value="13" class="w-full bg-[#0B0E14] border border-slate-700/80 rounded-xl pl-16 pr-3.5 py-2 text-sm text-slate-200 font-semibold focus:outline-none focus:border-amber-400 transition-colors">
+                </div>
+              </div>
+
+              <!-- Título de la Clase / Tema -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Título del Tema Tratado:</label>
+                <input type="text" id="iurisnote-topic-input" placeholder="Ej: La Culpabilidad y Causas de Inculpabilidad" class="w-full bg-[#0B0E14] border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-400 transition-colors">
+              </div>
+            </div>
+          </div>
+
+          <!-- Consola Central de Control de Grabación (Audio & Timer) -->
+          <div class="p-6 rounded-2xl bg-gradient-to-b from-[#121824] to-[#0E1420] border border-slate-800 shadow-xl flex flex-col items-center justify-center gap-5 relative">
+            <!-- Selector de Modo de Captura -->
+            <div class="flex items-center gap-1 p-1 bg-slate-900/90 rounded-xl border border-slate-800/80 shadow-inner">
+              <button id="iurisnote-mode-mic" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950 transition-all flex items-center gap-1.5 shadow">
+                <span class="material-symbols-outlined text-[15px]">mic</span> Micrófono en Vivo
+              </button>
+              <button id="iurisnote-mode-upload" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px]">upload_file</span> Subir Archivo de Audio / Texto
+              </button>
+            </div>
+
+            <!-- Panel de Entrada de Archivo (Oculto por defecto) -->
+            <div id="iurisnote-upload-panel" class="w-full max-w-xl p-4 rounded-xl border border-dashed border-slate-700 bg-slate-950/60 flex flex-col items-center gap-3 hidden">
+              <span class="material-symbols-outlined text-3xl text-amber-400/80">cloud_upload</span>
+              <p class="text-xs text-slate-300 text-center">Selecciona una grabación (.m4a, .mp3, .wav) o pega una transcripción ya realizada:</p>
+              <input type="file" id="iurisnote-audio-file-input" accept="audio/*,.txt" class="text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400/20 file:text-amber-300 hover:file:bg-amber-400/30 cursor-pointer">
+            </div>
+
+            <!-- Visualizador y Cronómetro -->
+            <div class="flex flex-col items-center gap-2">
+              <div class="text-4xl sm:text-5xl font-mono font-bold tracking-wider text-slate-100 flex items-center gap-3" id="iurisnote-timer">
+                <span>00:00:00</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-medium" id="iurisnote-status-badge">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="text-slate-400">Listo para iniciar grabación</span>
+              </div>
+            </div>
+
+            <!-- Onda de Audio Dinámica (Waveform animado) -->
+            <div class="w-full max-w-md h-12 flex items-center justify-center gap-1.5 px-4" id="iurisnote-waveform">
+              <div class="wave-bar w-1.5 h-3 bg-amber-400/40 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-5 bg-amber-400/60 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-8 bg-amber-400/80 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-4 bg-amber-400/50 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-10 bg-amber-400 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-6 bg-amber-400/70 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-9 bg-amber-400/90 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-3 bg-amber-400/40 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-7 bg-amber-400/70 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-4 bg-amber-400/50 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-11 bg-amber-400 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-5 bg-amber-400/60 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-8 bg-amber-400/80 rounded-full transition-all duration-150"></div>
+              <div class="wave-bar w-1.5 h-3 bg-amber-400/40 rounded-full transition-all duration-150"></div>
+            </div>
+
+            <!-- Botones Principales de Grabación -->
+            <div class="flex items-center gap-3 flex-wrap justify-center">
+              <button id="iurisnote-btn-record" class="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-bold text-sm shadow-[0_4px_20px_rgba(244,63,94,0.4)] flex items-center gap-2.5 transition-all transform hover:scale-105 active:scale-95">
+                <span class="material-symbols-outlined text-[20px]">radio_button_checked</span> Iniciar Grabación en Vivo
+              </button>
+              <button id="iurisnote-btn-pause" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 flex items-center gap-2 transition-all opacity-50 cursor-not-allowed" disabled>
+                <span class="material-symbols-outlined text-[19px]">pause</span> Pausar
+              </button>
+              <button id="iurisnote-btn-stop" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 flex items-center gap-2 transition-all opacity-50 cursor-not-allowed" disabled>
+                <span class="material-symbols-outlined text-[19px]">stop</span> Detener
+              </button>
+            </div>
+          </div>
+
+          <!-- Área de Trabajo Dividida en 2 Columnas (Instrucciones / Contexto vs. Apuntes Manuales) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Columna Izquierda: Instrucciones y Contexto Adicional -->
+            <div class="flex flex-col gap-2 p-5 rounded-2xl bg-[#121824]/90 border border-slate-800/80 shadow-md">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-amber-400 text-[18px]">psychology</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Instrucciones y Contexto</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-slate-400 font-mono" id="iurisnote-word-count">0 palabras</span>
+                  <button id="iurisnote-btn-clear-transcript" class="text-xs text-slate-400 hover:text-rose-400 px-2 py-0.5 rounded border border-slate-800 transition-colors" title="Limpiar">
+                    Limpiar
+                  </button>
+                </div>
+              </div>
+              <!-- Indicador de Audio Satélite -->
+              <div id="iurisnote-satellite-status" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900/60 border border-slate-800/60 text-[11px]">
+                <span class="material-symbols-outlined text-[15px] text-slate-500" id="iurisnote-sat-icon">smartphone</span>
+                <span class="text-slate-500" id="iurisnote-sat-label">Sin audio del iPhone Satélite detectado</span>
+                <button type="button" id="iurisnote-btn-load-satellite" class="ml-auto px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 hover:bg-indigo-500/25 transition-colors flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px]">upload_file</span> Cargar Audio
+                </button>
+                <input type="file" id="iurisnote-satellite-file-input" accept="audio/*" class="hidden">
+              </div>
+              <textarea id="iurisnote-transcript-text" rows="11" placeholder="Escribe aquí instrucciones o aclaraciones adicionales para el motor de IA.&#10;&#10;Ejemplos:&#10;• 'El profesor enfatizó que el Art. 140 CC requiere voluntad expresa'&#10;• 'La clase se centró en comparar con el sistema alemán'&#10;• 'Ignorar el segmento de preguntas finales (ruido)'&#10;&#10;El motor Whisper transcribirá el audio completo y esta información enriquecerá el apunte generado." class="w-full bg-[#0B0E14] border border-slate-800/80 rounded-xl p-4 text-sm text-slate-200 font-sans focus:outline-none focus:border-amber-400/60 leading-relaxed resize-y"></textarea>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                <span>🎙️ Transcripción: <strong class="text-amber-400/80">OpenAI Whisper</strong> — procesado al finalizar</span>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Cuaderno de Apuntes Manuales Simultáneo -->
+            <div class="flex flex-col gap-2 p-5 rounded-2xl bg-[#121824]/90 border border-slate-800/80 shadow-md">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-[18px]">edit_note</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Tus Apuntes de Aula</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="iurisnote-drive-indicator" class="hidden text-[10px] text-emerald-400 font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                    Drive Vinculado
+                  </span>
+                  <button type="button" id="iurisnote-btn-load-drive" title="Cargar apuntes previamente tomados de Google Drive / Mis Apuntes" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors flex items-center gap-1.5 shadow-sm">
+                    <span class="material-symbols-outlined text-[15px]">cloud_download</span> Cargar de Mis Apuntes (Drive)
+                  </button>
+                </div>
+              </div>
+              <!-- Barra de inserción de etiquetas canónicas -->
+              <div class="flex items-center gap-1.5 flex-wrap py-1">
+                <span class="text-[10px] text-slate-400 font-semibold uppercase">Insertar:</span>
+                <button type="button" class="iuris-tag-btn px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500/30 transition-colors" data-tag="TAREA: ">
+                  + TAREA:
+                </button>
+                <button type="button" class="iuris-tag-btn px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition-colors" data-tag="EXAMEN: ">
+                  + EXAMEN:
+                </button>
+                <button type="button" class="iuris-tag-btn px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors" data-tag="ARTÍCULO: ">
+                  + ARTÍCULO:
+                </button>
+                <button type="button" class="iuris-tag-btn px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/30 transition-colors" data-tag="DOCTRINA: ">
+                  + DOCTRINA:
+                </button>
+              </div>
+              <textarea id="iurisnote-notes-text" rows="12" placeholder="Escribe aquí tus notas personales tomadas durante la clase.&#10;&#10;Consejo: Usa 'TAREA: resolver casuística...' para agendar tareas, o 'EXAMEN: primer parcial el 20 de octubre...' para registrar evaluaciones oficiales." class="w-full bg-[#0B0E14] border border-slate-800/80 rounded-xl p-4 text-sm text-slate-200 font-sans focus:outline-none focus:border-emerald-400/60 leading-relaxed resize-y"></textarea>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                <span>🛡️ Se contrastará contra el audio para crear la Matriz de Brechas</span>
+                <span class="text-amber-400/90 font-mono text-[10px]">Filtro estricto GEMINI.md</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Transformación HiNote (El Gran Detonante) -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-[#161D2C] to-amber-500/10 border-2 border-amber-400/40 shadow-[0_10px_40px_rgba(212,175,55,0.15)] flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-lg">
+                <span class="material-symbols-outlined text-[28px]">auto_fix_high</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 class="font-serif font-bold text-lg text-white">Finalizar Clase y Reorganizar en Esquemas</h3>
+                <p class="text-xs text-slate-300">
+                  Genera el esquema Cornell, árbol de conceptos, contrastación normativa, detección de tareas y archivo Word (.docx).
+                </p>
+              </div>
+            </div>
+            <button id="iurisnote-btn-process" class="w-full md:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm tracking-wide shadow-lg flex items-center justify-center gap-2.5 transition-all transform hover:scale-105 active:scale-95 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px]">bolt</span> Procesar Apunte Maestro
+            </button>
+          </div>
+
+          <!-- Estado de Progreso de Procesamiento (Oculto mientras no procese) -->
+          <div id="iurisnote-loading-overlay" class="p-8 rounded-2xl bg-[#121824] border border-amber-400/30 shadow-2xl flex flex-col items-center justify-center gap-4 hidden">
+            <div class="w-14 h-14 rounded-full border-4 border-amber-400/20 border-t-amber-400 animate-spin"></div>
+            <div class="flex flex-col items-center text-center">
+              <h4 class="font-serif font-bold text-lg text-white" id="iurisnote-loading-step">Analizando cátedra y sincronizando fuentes...</h4>
+              <p class="text-xs text-slate-400 mt-1 max-w-md">Estructurando dogmática, contrastando contra Códigos y Tratados de la Facultad de Derecho.</p>
+            </div>
+            <div class="w-full max-w-sm h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="iurisnote-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-400 transition-all duration-300 w-1/3"></div>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               STUDIO DE RESULTADOS: EL APUNTE HINOTE GENERADO
+               ================================================================ -->
+          <div id="iurisnote-results-studio" class="flex flex-col gap-6 hidden">
+            <!-- Encabezado del Apunte Generado -->
+            <div class="p-6 rounded-2xl bg-gradient-to-r from-[#121824] to-[#1A2234] border border-amber-400/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5 mb-1" id="res-meta-badge">
+                  Unidad 2 · Clase 13 · Apunte Compilado
+                </span>
+                <h2 class="font-serif font-bold text-2xl text-white" id="res-title-display">Título del Tema</h2>
+                <p class="text-xs text-slate-400 mt-1" id="res-summary-display">Resumen ejecutivo...</p>
+              </div>
+
+              <!-- Botones de Acción de Salida (Word / Guardar) -->
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <a id="res-btn-download-word" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-md transition-all">
+                  <span class="material-symbols-outlined text-[18px]">download</span> Descargar Word (.docx)
+                </a>
+                <button id="res-btn-save-portal" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs flex items-center gap-2 transition-all">
+                  <span class="material-symbols-outlined text-[18px]">save</span> Inyectar en Apuntes
+                </button>
+                <button id="res-btn-copy-md" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs flex items-center gap-1.5 transition-all" title="Copiar Markdown">
+                  <span class="material-symbols-outlined text-[17px]">content_copy</span> Copiar
+                </button>
+              </div>
+            </div>
+
+            <!-- Navegación por Pestañas del Apunte -->
+            <!-- Navegación por Pestañas del Apunte Continuo -->
+            <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto" id="res-tabs-nav">
+              <button class="res-tab active px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 transition-all flex items-center gap-1.5" data-tab="dogmatic">
+                <span class="material-symbols-outlined text-[16px]">menu_book</span> III. Desarrollo Dogmático
+              </button>
+              <button class="res-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all flex items-center gap-1.5" data-tab="norms">
+                <span class="material-symbols-outlined text-[16px]">gavel</span> II. Base Normativa
+              </button>
+              <button class="res-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all flex items-center gap-1.5" data-tab="criterio">
+                <span class="material-symbols-outlined text-[16px]">record_voice_over</span> IV &amp; V. Criterio y Casuística
+              </button>
+              <button class="res-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all flex items-center gap-1.5" data-tab="gap">
+                <span class="material-symbols-outlined text-[16px]">compare_arrows</span> VI. Matriz de Brechas
+              </button>
+              <button class="res-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all flex items-center gap-1.5" data-tab="tasks">
+                <span class="material-symbols-outlined text-[16px]">assignment</span> VII. Tareas y Exámenes
+              </button>
+              <button class="res-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all flex items-center gap-1.5" data-tab="fullmd">
+                <span class="material-symbols-outlined text-[16px]">description</span> Apunte Completo (Verbatim)
+              </button>
+            </div>
+
+            <!-- Pestaña 1: Desarrollo Dogmático Continuo -->
+            <div id="res-panel-dogmatic" class="res-panel flex flex-col gap-4">
+              <div class="flex flex-col gap-4" id="res-dogmatic-container">
+                <!-- Se llena dinámicamente con desarrollo continuo de cátedra -->
+              </div>
+            </div>
+
+            <!-- Pestaña 2: Base Normativa -->
+            <div id="res-panel-norms" class="res-panel hidden flex flex-col gap-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="res-norms-container">
+                <!-- Se llena dinámicamente -->
+              </div>
+            </div>
+
+            <!-- Pestaña 3: Criterio del Catedrático y Casuística -->
+            <div id="res-panel-criterio" class="res-panel hidden flex flex-col gap-4">
+              <div class="p-5 rounded-2xl bg-[#121824] border border-amber-400/20 shadow-sm flex flex-col gap-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-amber-400 text-[18px]">record_voice_over</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-300 font-mono">IV. Criterio y Énfasis del Catedrático</span>
+                </div>
+                <p class="text-sm text-slate-200 leading-relaxed" id="res-criterio-display">—</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#121824] border border-slate-800 shadow-sm flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-[18px]">fact_check</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 font-mono">V. Casuística de Cátedra</span>
+                </div>
+                <div class="flex flex-col gap-3" id="res-casuistica-container">
+                  <!-- Se llena dinámicamente -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Pestaña 4: Matriz de Brechas -->
+            <div id="res-panel-gap" class="res-panel hidden flex flex-col gap-4">
+              <div class="p-5 rounded-2xl bg-[#121824] border border-slate-800 overflow-x-auto shadow-md">
+                <table class="w-full text-left text-xs text-slate-300">
+                  <thead class="text-slate-400 uppercase font-mono border-b border-slate-800">
+                    <tr>
+                      <th class="py-3 px-3">Eje Temático</th>
+                      <th class="py-3 px-3">Exposición en Grabación (Audio Whisper)</th>
+                      <th class="py-3 px-3">Registro en Apuntes Manuales</th>
+                      <th class="py-3 px-3">Impacto / Alerta de Cátedra</th>
+                    </tr>
+                  </thead>
+                  <tbody id="res-gap-table-body" class="divide-y divide-slate-800/60">
+                    <!-- Se llena dinámicamente -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Pestaña 5: Tareas y Exámenes -->
+            <div id="res-panel-tasks" class="res-panel hidden flex flex-col gap-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-[#121824] border border-slate-800 flex flex-col gap-2 shadow-sm" id="res-task-card">
+                  <!-- Card de Tareas -->
+                </div>
+                <div class="p-5 rounded-2xl bg-[#121824] border border-slate-800 flex flex-col gap-2 shadow-sm" id="res-exam-card">
+                  <!-- Card de Exámenes -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Pestaña 6: Apunte Completo (Verbatim) -->
+            <div id="res-panel-fullmd" class="res-panel hidden flex flex-col gap-4">
+              <div class="p-6 rounded-2xl bg-[#0B0E14] border border-slate-800 shadow-inner">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+                  <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Documento Maestro Compilado (Word Verbatim)</span>
+                  <span class="text-[11px] text-slate-400">Listo para exportación e impresión</span>
+                </div>
+                <pre class="whitespace-pre-wrap font-sans text-xs text-slate-200 leading-relaxed bg-[#121824] p-5 rounded-xl border border-slate-800/80 max-h-[600px] overflow-y-auto" id="res-fullmd-content"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+<!-- ================================================================
+             VISTA 2: LECTOR DE CÁTEDRAS & RESÚMENES
+             ================================================================ -->
+        <section class="view-section" id="view-reader">
+          <div class="reader-layout">
+            
+            <!-- Índice de Clases / Filtro -->
+            <div class="reader-sidebar">
+              <div class="reader-sidebar-header">
+                <select class="reader-filter-select" id="reader-filter-select" aria-label="Filtrar por asignatura">
+                  <!-- Poblado dinámicamente -->
+                </select>
+              </div>
+              <div class="reader-toc-list" id="reader-toc-list">
+                <!-- Lista de apuntes -->
+              </div>
+            </div>
+
+            <!-- Lienzo del Documento -->
+            <div class="reader-canvas">
+              <div class="reader-toolbar">
+                <div class="reader-doc-info">
+                  <h3 class="reader-doc-title" id="reader-doc-title">Cargando apunte...</h3>
+                  <span class="reader-doc-subtitle" id="reader-doc-subtitle"></span>
+                </div>
+                <div class="reader-actions">
+                  <button class="btn-action-icon" id="btn-copy-doc" title="Copiar texto íntegro">
+                    <span class="material-symbols-outlined text-[16px]">content_copy</span> Copiar
+                  </button>
+                  <button class="btn-action-icon" id="btn-export-word" title="Exportar Verbatim a Word en Desktop">
+                    <span class="material-symbols-outlined text-[16px]">description</span> Exportar Word
+                  </button>
+                  <button class="btn-action-icon" id="btn-export-pdf" title="Exportar Verbatim a PDF (Descarga / Guardar)">
+                    <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> Exportar PDF
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mini-Índice Rápido de Cátedra (7 Bloques Oficiales Juris Obsidian) -->
+              <div class="reader-toc-pills-bar" id="reader-toc-pills-bar">
+                <span class="reader-toc-label"><span class="material-symbols-outlined text-[14px]">view_timeline</span> Bloques:</span>
+                <div class="reader-toc-pills">
+                  <button class="toc-pill-btn active" data-target="sec-1"><span class="pill-num">I</span> Metadatos</button>
+                  <button class="toc-pill-btn" data-target="sec-2"><span class="pill-num">II</span> Normas</button>
+                  <button class="toc-pill-btn" data-target="sec-3"><span class="pill-num">III</span> Dogmática</button>
+                  <button class="toc-pill-btn" data-target="sec-4"><span class="pill-num">IV</span> Criterio</button>
+                  <button class="toc-pill-btn" data-target="sec-5"><span class="pill-num">V</span> Casuística</button>
+                  <button class="toc-pill-btn" data-target="sec-6"><span class="pill-num">VI</span> Matriz</button>
+                  <button class="toc-pill-btn" data-target="sec-7"><span class="pill-num">VII</span> Tareas</button>
+                </div>
+              </div>
+
+              <article class="reader-body" id="reader-body">
+                <!-- Contenido renderizado en Markdown -->
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 3: BUSCADOR NORMATIVO & CÓDIGOS
+             ================================================================ -->
+        <section class="view-section" id="view-search">
+          <div class="search-norm-container">
+            
+            <!-- Encabezado de Alta Jerarquía -->
+            <div class="search-norm-header">
+              <div class="search-norm-pill">
+                <span class="material-symbols-outlined text-[15px] text-amber-400">gavel</span>
+                <span>Base Normativa Oficial Peruana · 3,555 Artículos Indexados</span>
+              </div>
+              <h2 class="search-norm-title">Buscador Normativo &amp; Dogmático</h2>
+              <p class="search-norm-subtitle">
+                Consulta y analiza artículos del Código Civil (1984), Código Penal (1991), Código Procesal Civil y Constitución Política (1993) con desglose dogmático y citación estricta.
+              </p>
+            </div>
+
+            <!-- Caja de Búsqueda Spotlight -->
+            <div class="search-box-giant" id="search-box-giant">
+              <div class="search-input-icon">
+                <span class="material-symbols-outlined text-amber-400 text-[22px]">search</span>
+              </div>
+              <input type="text" id="search-norm-input" placeholder="Escribe un número (ej. 108, 219) o concepto (homicidio, dolo, nulidad)..." autocomplete="off" spellcheck="false">
+              <button type="button" id="btn-clear-search-norm" class="btn-clear-search hidden" title="Limpiar búsqueda">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+              <div class="search-kbd-hint">
+                <kbd>/</kbd>
+              </div>
+            </div>
+
+            <!-- Chips de sugerencias rápidas -->
+            <div class="search-quick-chips">
+              <span class="quick-chip-label">Sugerencias:</span>
+              <button type="button" class="quick-chip-btn" data-search="titulo preliminar">🏛️ Título Preliminar (Arts. I - X)</button>
+              <button type="button" class="quick-chip-btn" data-search="art v">Art. V (Orden Público)</button>
+              <button type="button" class="quick-chip-btn" data-search="108">Art. 108 CP (Asesinato)</button>
+              <button type="button" class="quick-chip-btn" data-search="219">Art. 219 CC (Nulidad)</button>
+              <button type="button" class="quick-chip-btn" data-search="20">Art. 20 CP (Inimputabilidad)</button>
+              <button type="button" class="quick-chip-btn" data-search="139">Art. 139 Const (Garantías)</button>
+            </div>
+
+            <!-- Filtros por Cuerpo Normativo con Contadores Dinámicos -->
+            <div class="code-filters">
+              <button class="code-filter-btn active" data-code="all">
+                <span class="code-icon">⚖️</span>
+                <span>Todos los Códigos</span>
+                <span class="filter-count" id="count-filter-all"></span>
+              </button>
+              <button class="code-filter-btn filter-cc" data-code="CC">
+                <span class="code-icon">🏛️</span>
+                <span>Código Civil (1984)</span>
+                <span class="filter-count" id="count-filter-cc"></span>
+              </button>
+              <button class="code-filter-btn filter-cp" data-code="CP">
+                <span class="code-icon">⚔️</span>
+                <span>Código Penal (1991)</span>
+                <span class="filter-count" id="count-filter-cp"></span>
+              </button>
+              <button class="code-filter-btn filter-cpc" data-code="CPC">
+                <span class="code-icon">📜</span>
+                <span>Código Procesal Civil</span>
+                <span class="filter-count" id="count-filter-cpc"></span>
+              </button>
+              <button class="code-filter-btn filter-const" data-code="CONST">
+                <span class="code-icon">🇵🇪</span>
+                <span>Constitución de 1993</span>
+                <span class="filter-count" id="count-filter-const"></span>
+              </button>
+            </div>
+
+            <!-- Lista de Artículos -->
+            <div class="articles-results-list" id="articles-results-list">
+              <!-- Renderizado dinámico -->
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 4: CASOS & JURISPRUDENCIA
+             ================================================================ -->
+        <section class="view-section" id="view-cases">
+          <div class="cases-container">
+            
+            <div style="margin-bottom: 20px;">
+              <h2 class="section-title">Fichas Metodológicas de Casos y Casaciones</h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 6px;">
+                Análisis de fallos judiciales estructurados en Hechos fácticos, Ratio Decidendi vinculante y Decisión final.
+              </p>
+            </div>
+
+            <div class="code-filters" id="cases-course-filters" style="margin-bottom: 24px;">
+              <!-- Filtros dinámicos por curso -->
+            </div>
+
+            <div class="cases-grid" id="cases-grid">
+              <!-- Renderizado dinámico de jurisprudencia -->
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 5: SIMULADOR SOCRÁTICO & FLASHCARDS
+             ================================================================ -->
+        <section class="view-section" id="view-flashcards">
+          <div class="flashcard-area">
+            
+            <div style="text-align: center; margin-bottom: 24px;">
+              <h2 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 6px;">Simulador Socrático de Examen Oral</h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Entrena tu argumentación y retención dogmática antes de ser interrogado en cátedra.
+              </p>
+              <div class="flex items-center justify-center gap-3 mt-3">
+                <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-bold text-xs shadow-[0_0_20px_rgba(212,175,55,0.35)] transition-all hover:scale-[1.03]" id="btn-open-simulator-from-flashcards">
+                  <span class="material-symbols-outlined text-[18px]">psychology</span>
+                  <span>Abrir Simulador Socrático Interactivo (IA Gemini)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flashcard-stats-bar">
+              <span id="flashcard-counter">Pregunta 1 de 6</span>
+              <span style="font-size: 0.8rem; color: var(--gold-primary);">Tip: Presiona [Espacio] o haz clic para voltear</span>
+            </div>
+
+            <!-- Tarjeta 3D Volteable -->
+            <div class="card-scene" id="flashcard-scene" title="Haz clic para voltear la tarjeta">
+              <div class="flashcard-inner">
+                
+                <!-- Cara Frontal (Pregunta) -->
+                <div class="flashcard-face flashcard-front">
+                  <div class="card-course-pill" id="fc-course-pill">Derecho Constitucional II</div>
+                  <h3 class="card-prompt-question" id="fc-question-text">¿Por qué Manuel Vicente Villarán denominó a la Constitución de 1828 la 'Madre Común de nuestras constituciones'?</h3>
+                  <div class="card-prompt-hint">Toca la tarjeta para ver la fundamentación doctrinal ↩</div>
+                </div>
+
+                <!-- Cara Posterior (Respuesta & Cita con Página) -->
+                <div class="flashcard-face flashcard-back">
+                  <div>
+                    <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--gold-primary); font-weight: 700; margin-bottom: 12px;">Fundamentación Dogmática:</div>
+                    <div class="card-answer-body" id="fc-answer-text">Cargando respuesta...</div>
+                  </div>
+                  <div class="card-answer-citation" id="fc-citation-text">📖 Cita Doctrinal: Pareja Paz-Soldán, p. 24</div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Controles de Navegación de Flashcards -->
+            <div class="flashcard-controls">
+              <button class="btn-card-nav" id="btn-prev-card">← Anterior</button>
+              <button class="btn-card-flip" id="btn-flip-card">🔄 Voltear Tarjeta</button>
+              <button class="btn-card-nav" id="btn-next-card">Siguiente →</button>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    </div>
+</main>
+<!-- MODAL: VISOR DE ARTÍCULO COMPLETO (JURIS OBSIDIAN 2.0) -->
+  <div class="article-modal-backdrop" id="article-modal">
+    <div class="article-modal-card" role="dialog" aria-modal="true">
+      
+      <!-- Barra superior de navegación y controles -->
+      <div class="article-modal-topbar">
+        <div class="modal-topbar-left">
+          <span class="article-modal-code-badge" id="modal-code-badge">
+            <span class="code-badge-icon" id="modal-code-icon">⚖️</span>
+            <span id="modal-code-text">Código Penal</span>
+          </span>
+          <span class="modal-norm-status" id="modal-norm-status">
+            <span class="status-dot"></span> Texto Oficial Vigente
+          </span>
+        </div>
+
+        <div class="modal-topbar-actions">
+          <!-- Botones navegación entre artículos -->
+          <div class="modal-nav-group">
+            <button type="button" class="btn-modal-nav" id="btn-modal-prev-art" title="Artículo anterior (Flecha Izquierda ←)">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span class="hidden sm:inline">Anterior</span>
+            </button>
+            <span class="modal-nav-separator"></span>
+            <button type="button" class="btn-modal-nav" id="btn-modal-next-art" title="Artículo siguiente (Flecha Derecha →)">
+              <span class="hidden sm:inline">Siguiente</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </div>
+
+          <!-- Ajuste de tamaño de letra -->
+          <div class="modal-font-controls" title="Ajustar tamaño de letra">
+            <button type="button" class="btn-font-scale" id="btn-font-decrease" title="Reducir letra">A-</button>
+            <button type="button" class="btn-font-scale" id="btn-font-increase" title="Aumentar letra">A+</button>
+          </div>
+
+          <!-- Botón de Cerrar -->
+          <button type="button" class="article-modal-close" id="btn-close-modal" title="Cerrar (Esc)">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cabecera principal del artículo -->
+      <div class="article-modal-header">
+        <div class="modal-title-wrapper">
+          <div class="article-modal-structure" id="modal-art-structure" style="display:none;"></div>
+          <h2 class="article-modal-title" id="modal-art-title">Artículo 108</h2>
+          <div class="article-modal-sumilla" id="modal-art-sumilla">Homicidio calificado. Asesinato</div>
+        </div>
+      </div>
+
+      <!-- Selector de Pestañas del Modal -->
+      <div class="article-modal-tabs">
+        <button type="button" class="modal-tab-btn active" data-tab="text">
+          <span class="material-symbols-outlined text-[17px]">menu_book</span>
+          <span>Texto Oficial</span>
+        </button>
+        <button type="button" class="modal-tab-btn" data-tab="dogmatic">
+          <span class="material-symbols-outlined text-[17px]">account_tree</span>
+          <span>Estructura Dogmática</span>
+        </button>
+        <button type="button" class="modal-tab-btn" data-tab="citation">
+          <span class="material-symbols-outlined text-[17px]">format_quote</span>
+          <span>Citas &amp; Concordancias</span>
+        </button>
+      </div>
+
+      <!-- Contenedor de contenido con Pestañas -->
+      <div class="article-modal-content-area custom-scrollbar" id="modal-content-area">
+        
+        <!-- Pestaña 1: Texto Oficial Maquetado -->
+        <div class="modal-tab-pane active" id="pane-text">
+          <div class="article-modal-body" id="modal-art-body">
+            <!-- Texto estructurado e incisos renderizados dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Pestaña 2: Estructura Dogmática -->
+        <div class="modal-tab-pane" id="pane-dogmatic">
+          <div class="modal-dogmatic-container" id="modal-dogmatic-body">
+            <!-- Desglose dogmático dinámico -->
+          </div>
+        </div>
+
+        <!-- Pestaña 3: Citas Académicas -->
+        <div class="modal-tab-pane" id="pane-citation">
+          <div class="modal-citations-container" id="modal-citations-body">
+            <!-- Citas listas para monografía / demandas -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer del Modal -->
+      <div class="article-modal-footer">
+        <div class="modal-footer-stats" id="modal-footer-stats">
+          <span class="stat-pill"><span class="stat-bullet"></span> <span id="modal-stat-words">0 palabras</span></span>
+          <span class="stat-pill"><span class="stat-bullet"></span> <span id="modal-stat-incisos">0 incisos</span></span>
+        </div>
+        <div class="modal-footer-buttons">
+          <button type="button" class="btn-secondary" id="btn-modal-pin-compare" title="Anclar este artículo a la mesa de comparación inferior izquierda">
+            <span class="material-symbols-outlined text-[16px]">compare_arrows</span>
+            <span id="btn-modal-pin-compare-text">Anclar a Comparador</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-copy-formal-citation">
+            <span class="material-symbols-outlined text-[16px]">content_copy</span>
+            <span>Copiar con Cita Formal</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-copy-modal-art">
+            <span class="material-symbols-outlined text-[16px]">assignment</span>
+            <span>Copiar Artículo</span>
+          </button>
+          <button type="button" class="btn-primary" id="btn-close-modal-footer">
+            <span>Cerrar</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL: EXPORTACIÓN EN PDF -->
+  <div class="article-modal-backdrop" id="pdf-export-modal">
+    <div class="article-modal-card" style="max-width: 580px;">
+      <div class="article-modal-header" style="border-bottom: 1px solid var(--border-subtle);">
+        <div>
+          <span class="article-modal-code" style="background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #f87171;">
+            📕 Exportación Oficial en PDF (Regla Verbatim)
+          </span>
+          <h2 class="article-modal-title" id="pdf-modal-title" style="font-size: 1.22rem; margin-top: 8px;">
+            Cátedra Universitaria
+          </h2>
+          <div class="article-modal-sumilla" id="pdf-modal-subtitle">
+            Regla Verbatim · Fidelidad Doctrinal y Articular
+          </div>
+        </div>
+        <button class="article-modal-close" id="btn-close-pdf-modal" title="Cerrar modal">&times;</button>
+      </div>
+      <div class="article-modal-body" style="padding: 24px 28px;">
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; line-height: 1.6;">
+          Genera el documento con <strong>tipografía vectorial nativa</strong>, maquetación A4 limpia, tablas íntegras y citas de doctrina exactas (sin cortes horizontales de letras ni desbordes):
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px;">
+          <button id="btn-modal-pdf-print" class="btn-primary" style="padding: 16px 20px; justify-content: flex-start; gap: 14px; text-align: left; background: linear-gradient(135deg, #e11d48, #be123c); border: 1px solid #fda4af; box-shadow: 0 4px 15px rgba(225, 29, 72, 0.35);">
+            <span style="font-size: 1.6rem;">🖨️</span>
+            <div>
+              <div style="font-weight: 700; font-size: 0.98rem; color: #ffffff;">Guardar como PDF / Imprimir (macOS Vectorial)</div>
+              <div style="font-size: 0.82rem; color: rgba(255,255,255,0.88); font-weight: normal;">Lanza el diálogo oficial de macOS para guardar en alta definición (sin líneas cortadas)</div>
+            </div>
+          </button>
+
+          <button id="btn-modal-pdf-preview" class="btn-secondary" style="padding: 16px 20px; justify-content: flex-start; gap: 14px; text-align: left; border: 1px solid var(--border-gold); background: rgba(245, 158, 11, 0.08);">
+            <span style="font-size: 1.6rem;">📄</span>
+            <div>
+              <div style="font-weight: 700; font-size: 0.98rem; color: var(--gold-primary);">Abrir Vista Previa Imprimible (A4)</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: normal;">Abre el documento maquetado en una nueva pestaña para lectura y revisión</div>
+            </div>
+          </button>
+        </div>
+
+        <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.84rem; color: var(--text-dim); display: flex; align-items: flex-start; gap: 12px;">
+          <span style="font-size: 1.3rem;">📁</span>
+          <div>
+            <div style="color: var(--text-main); font-weight: 600; margin-bottom: 2px;">Carpeta Oficial de Destino en Escritorio:</div>
+            <code id="pdf-modal-dest-path" style="color: var(--gold-light); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 4px; display: inline-block; word-break: break-all;">~/Desktop/Documentos_PDF/</code>
+          </div>
+        </div>
+      </div>
+      <div class="article-modal-footer">
+        <button class="btn-secondary" id="btn-close-pdf-modal-footer">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CRONOGRAMA OFICIAL DE EXÁMENES -->
+  <div class="article-modal-backdrop" id="exam-schedule-modal">
+    <div class="article-modal-card" style="max-width: 680px;">
+      <div class="article-modal-header" style="border-bottom: 1px solid var(--border-subtle);">
+        <div>
+          <span class="article-modal-code" style="background: rgba(217, 119, 6, 0.15); border-color: rgba(217, 119, 6, 0.35); color: #f59e0b;">
+            📅 Semestre Académico 2026-II · Evaluaciones Oficiales
+          </span>
+          <h2 class="article-modal-title" style="font-size: 1.35rem; margin-top: 8px;">
+            Cronograma Oficial de Exámenes
+          </h2>
+          <div class="article-modal-sumilla">
+            Sincronizado automáticamente desde los apuntes de cátedra mediante la etiqueta <code>EXAMEN:</code>
+          </div>
+        </div>
+        <button class="article-modal-close" id="btn-close-exam-modal" title="Cerrar modal">&times;</button>
+      </div>
+      <div class="article-modal-body" style="padding: 24px 28px;">
+        <div id="exam-modal-list" class="space-y-4">
+          <!-- Renderizado dinámico de exámenes -->
+        </div>
+      </div>
+      <div class="article-modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="text-xs text-slate-400" id="exam-modal-footer-count">0 exámenes agendados</span>
+        <button class="btn-secondary" id="btn-close-exam-modal-footer">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana Flotante Asistente IA (RAG Backend) -->
+  <div id="ia-chat-window" class="fixed bottom-24 right-6 w-80 sm:w-96 h-[520px] bg-slate-900/95 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col z-50 transform transition-all duration-300 scale-95 opacity-0 pointer-events-none origin-bottom-right">
+    <!-- Header -->
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700/60 bg-slate-800/50 rounded-t-2xl">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500/30 to-emerald-500/20 text-indigo-400 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white leading-tight">Asistente LexHub <span class="text-[9px] font-bold bg-indigo-500/30 text-indigo-300 px-1.5 py-0.5 rounded-md ml-1">RAG</span></h3>
+          <p class="text-[10px] text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Conectado a tus apuntes</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-clear-ia" class="text-slate-400 hover:text-amber-400 transition-colors" title="Limpiar conversación">
+          <span class="material-symbols-outlined text-[17px]">delete_sweep</span>
+        </button>
+        <button id="btn-config-ia" class="text-slate-400 hover:text-amber-400 transition-colors" title="Configurar API Key">
+          <span class="material-symbols-outlined text-[17px]">settings</span>
+        </button>
+        <button id="btn-close-ia" class="text-slate-400 hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Messages Area (populated by JS) -->
+    <div id="ia-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+      <!-- Welcome message and chips rendered by initAssistant() -->
+    </div>
+    
+    <!-- Input Area -->
+    <div class="p-3 bg-slate-900 border-t border-slate-700/60 rounded-b-2xl">
+      <form id="ia-chat-form" class="flex items-center gap-2">
+        <input type="text" id="ia-chat-input" class="flex-1 bg-slate-950/80 border border-slate-700/60 rounded-xl px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500 transition-all" placeholder="Buscar en clases, códigos, doctrina..." autocomplete="off">
+        <button type="submit" class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition-colors shadow-md shrink-0">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: SIMULADOR DE EXAMEN ORAL Y CÁTEDRA DOCENTE (GEMINI AI)
+       ======================================================================== -->
+  <div class="exam-simulator-backdrop hidden" id="modal-exam-simulator" role="dialog" aria-modal="true" aria-labelledby="simulator-title">
+    <div class="exam-simulator-container">
+      
+      <!-- Cabecera del Tribunal -->
+      <div class="exam-simulator-header">
+        <div class="exam-sim-header-left">
+          <div class="exam-sim-badge">
+            <span class="material-symbols-outlined text-[20px]">local_library</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="exam-sim-title" id="simulator-title">Zona de Estudio &amp; Simulador Socrático</h3>
+              <span class="exam-sim-pill-live">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                TRIBUNAL DOCENTE UNSA
+              </span>
+            </div>
+            <p class="exam-sim-subtitle">Simulador de examen oral (nota 0–20), guías de estudio NotebookLM y cuadros dogmáticos</p>
+          </div>
+        </div>
+
+        <div class="exam-sim-header-actions">
+          <!-- Calificación Vigesimal Dinámica -->
+          <div class="exam-score-box" id="exam-score-badge" title="Calificación acumulada en escala 0 a 20">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Nota Cátedra:</span>
+            <span class="exam-score-num" id="exam-current-score">-- / 20</span>
+          </div>
+
+          <!-- Botón Configuración de API Key -->
+          <button type="button" class="exam-tool-btn" id="btn-open-gemini-key-modal" title="Configurar Google Gemini API Key">
+            <span class="material-symbols-outlined text-[18px]">key</span>
+            <span class="text-xs hidden sm:inline" id="gemini-status-label">API Key</span>
+          </button>
+
+          <!-- Cerrar Modal -->
+          <button type="button" class="exam-tool-btn" id="btn-close-exam-simulator" title="Cerrar Simulador">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Controles: Curso, Alcance/Clase y Enfoque -->
+      <div class="exam-simulator-toolbar">
+        <!-- Selector de Curso -->
+        <div class="exam-toolbar-group">
+          <label class="exam-toolbar-label">
+            <span class="material-symbols-outlined text-[15px]">school</span>
+            <span>Materia:</span>
+          </label>
+          <select id="exam-select-course" class="exam-select-input">
+            <option value="constitucional-2" selected>🏛️ Derecho Constitucional II (Examen este Martes)</option>
+            <option value="acto-juridico">📜 Acto Jurídico</option>
+            <option value="penal-general-2">⚖️ Derecho Penal General II</option>
+            <option value="procesal-civil-2">⚔️ Derecho Procesal Civil II</option>
+            <option value="fundamentales-interp">🛡️ Derechos Fundamentales e Interpretación</option>
+            <option value="aed">📈 Análisis Económico del Derecho</option>
+            <option value="conciliacion-arbitraje">🤝 Negociación, Arbitraje y Conciliación</option>
+            <option value="ciudadania-interculturalidad">🌎 Ciudadanía e Interculturalidad</option>
+          </select>
+        </div>
+
+        <!-- Selector de Alcance (Clase por clase o Todo el temario) -->
+        <div class="exam-toolbar-group">
+          <label class="exam-toolbar-label">
+            <span class="material-symbols-outlined text-[15px]">menu_book</span>
+            <span>Alcance / Sesión:</span>
+          </label>
+          <select id="exam-select-scope" class="exam-select-input">
+            <!-- Opciones inyectadas dinámicamente según el curso -->
+          </select>
+        </div>
+
+        <!-- Selector de Enfoque Pedagógico -->
+        <div class="exam-toolbar-group">
+          <label class="exam-toolbar-label">
+            <span class="material-symbols-outlined text-[15px]">tune</span>
+            <span>Enfoque:</span>
+          </label>
+          <div class="exam-focus-chips" role="group" aria-label="Enfoque de evaluación">
+            <button type="button" class="exam-focus-btn active" data-focus="conceptual" title="Enfocado en definiciones, autores, funciones y contexto histórico">
+              <span>💡 Conceptual</span>
+            </button>
+            <button type="button" class="exam-focus-btn" data-focus="normativo" title="Enfocado en artículos exactos, supuestos de hecho y plazos legales">
+              <span>⚖️ Normativo</span>
+            </button>
+            <button type="button" class="exam-focus-btn" data-focus="casos" title="Enfocado en casos prácticos, subsunción y tipicidad">
+              <span>🔍 Casos</span>
+            </button>
+            <button type="button" class="exam-focus-btn" data-focus="rigor-unsa" title="Pregunta trampa integral: concepto + artículo + repregunta socrática">
+              <span>🎓 Rigor UNSA</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Acciones / Modos NotebookLM -->
+      <div class="exam-actions-tab-bar">
+        <div class="exam-action-tabs">
+          <button type="button" class="exam-tab-btn active" id="tab-action-oral-exam">
+            <span class="material-symbols-outlined text-[16px]">record_voice_over</span>
+            <span>Simular Examen Oral Socrático</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="tab-action-study-guide">
+            <span class="material-symbols-outlined text-[16px]">menu_book</span>
+            <span>Guía de Estudio NotebookLM</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="tab-action-compare-table">
+            <span class="material-symbols-outlined text-[16px]">table_chart</span>
+            <span>Cuadro Comparativo Dogmático</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="tab-action-flash-cram">
+            <span class="material-symbols-outlined text-[16px]">bolt</span>
+            <span>Repaso Flash (5 Minutos)</span>
+          </button>
+        </div>
+
+        <div class="exam-header-control-buttons flex items-center gap-2">
+          <button type="button" class="exam-guide-action-btn" id="btn-generate-study-guide" title="Generar o abrir la Guía de Estudio NotebookLM de esta sesión">
+            <span class="material-symbols-outlined text-[16px]">menu_book</span>
+            <span>Generar Guía</span>
+          </button>
+          <button type="button" class="exam-pdf-export-btn" id="btn-export-guide-pdf" title="Exportar la Guía actual a formato PDF académico para imprimir o estudiar">
+            <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+            <span>Exportar PDF</span>
+          </button>
+          <button type="button" class="exam-regen-btn" id="btn-force-regenerate" title="Regenerar con IA (consume tokens y actualiza caché)">
+            <span class="material-symbols-outlined text-[15px]">autorenew</span>
+            <span>Regenerar IA</span>
+          </button>
+          <button type="button" class="exam-reset-chat-btn" id="btn-reset-exam-session" title="Reiniciar sesión y empezar examen desde cero">
+            <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+            <span>Reiniciar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bolillas Rápidas (Chips de Inicio Rápido) -->
+      <div class="exam-bolillas-bar" id="exam-bolillas-bar">
+        <span class="exam-bolillas-label">Bolillas Rápidas:</span>
+        <div class="exam-bolillas-list" id="exam-bolillas-list">
+          <!-- Inyectadas dinámicamente según curso -->
+        </div>
+      </div>
+
+      <!-- Área de Interrogatorio y Respuestas -->
+      <div class="exam-conversation-area custom-scrollbar" id="exam-chat-stream">
+        <!-- Mensajes del tribunal y estudiante -->
+      </div>
+
+      <!-- Barra Inferior de Entrada y Asistencia -->
+      <div class="exam-input-dock">
+        <div class="exam-prompt-helpers">
+          <button type="button" class="exam-helper-chip" id="btn-helper-hint" title="Pedir una pista a la docente si dudas">
+            <span class="material-symbols-outlined text-[14px]">lightbulb</span>
+            <span>Pista Socrática</span>
+          </button>
+          <button type="button" class="exam-helper-chip" id="btn-helper-give-up" title="Ver cómo debió responderse con nota 20">
+            <span class="material-symbols-outlined text-[14px]">help_outline</span>
+            <span>Respuesta Modelo (Nota 20)</span>
+          </button>
+          <button type="button" class="exam-helper-chip" id="btn-helper-next-q" title="Pasar a la siguiente pregunta">
+            <span class="material-symbols-outlined text-[14px]">skip_next</span>
+            <span>Siguiente Pregunta</span>
+          </button>
+          <button type="button" class="exam-helper-chip" id="btn-copy-exam-transcript" title="Copiar todo el examen o resumen al portapapeles">
+            <span class="material-symbols-outlined text-[14px]">content_copy</span>
+            <span>Copiar Transcripción</span>
+          </button>
+          <button type="button" class="exam-helper-chip exam-pdf-helper-chip" id="btn-helper-export-pdf" title="Exportar la Guía de Estudio actual a PDF académico">
+            <span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+            <span>Exportar a PDF</span>
+          </button>
+        </div>
+
+        <form id="exam-response-form" class="exam-form-row">
+          <textarea id="exam-student-input" class="exam-textarea custom-scrollbar" rows="2" placeholder="Responde con precisión jurídica y fundamentación dogmática... (Presiona Enter para enviar, Shift+Enter para salto de línea)"></textarea>
+          <button type="submit" class="exam-send-btn" id="btn-submit-exam-answer" title="Enviar respuesta a la Catedrática">
+            <span class="material-symbols-outlined text-[20px]">send</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CONFIGURACIÓN DE API KEY DE GOOGLE GEMINI
+       ======================================================================== -->
+  <div class="gemini-key-modal-backdrop hidden" id="modal-gemini-key-setup" role="dialog" aria-modal="true">
+    <div class="gemini-key-card">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">key</span>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white">Configuración Google Gemini API</h4>
+            <p class="text-[11px] text-slate-400">Conexión directa, 100% privada y segura desde tu navegador</p>
+          </div>
+        </div>
+        <button type="button" class="text-slate-400 hover:text-white" id="btn-close-gemini-key-modal">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-3 mb-4 text-xs text-slate-300">
+        <p>Para activar el <strong>Simulador con la personalidad exacta de tu docente</strong> y las respuestas en tiempo real de Gemini 1.5:</p>
+        <ol class="list-decimal list-inside space-y-1 pl-1 text-slate-400">
+          <li>Entra a <a href="https://aistudio.google.com" target="_blank" class="text-amber-400 underline font-semibold">aistudio.google.com</a> con tu cuenta Google.</li>
+          <li>Haz clic en <strong>"Get API key"</strong> y luego en <strong>"Create API key"</strong> (es 100% gratuita).</li>
+          <li>Pega tu clave en el recuadro inferior y pulsa <strong>Guardar y Probar</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="space-y-2 mb-5">
+        <label class="block text-xs font-semibold text-slate-300">API Key de Google Gemini:</label>
+        <div class="relative">
+          <input type="password" id="input-gemini-api-key" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 pr-10" placeholder="AIzaSy...">
+          <button type="button" id="btn-toggle-key-visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200">
+            <span class="material-symbols-outlined text-[16px]">visibility</span>
+          </button>
+        </div>
+        <div id="gemini-key-status" class="text-[11px] text-slate-400"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-slate-700/60">
+        <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-medium" id="btn-remove-gemini-key">Eliminar Clave</button>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn-secondary text-xs px-3 py-1.5" id="btn-cancel-gemini-key">Cancelar</button>
+          <button type="button" class="btn-primary text-xs px-4 py-1.5" id="btn-save-gemini-key">Guardar y Probar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante Asistente IA -->
+  <button id="btn-ia-assistant" class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-tr from-indigo-600 to-indigo-400 rounded-full shadow-[0_4px_20px_rgba(99,102,241,0.5)] flex items-center justify-center text-white hover:scale-110 transition-transform z-50 ring-4 ring-slate-900" title="Asistente Jurídico IA">
+    <span class="material-symbols-outlined text-[28px]">smart_toy</span>
+  </button>
+
+  <!-- MESA DE COMPARACIÓN Y SELECCIÓN DE ARTÍCULOS (INFERIOR IZQUIERDA) -->
+  <div id="article-compare-dock" class="article-compare-dock hidden">
+    <!-- Píldora Flotante Minimizada -->
+    <div id="btn-compare-pill" class="compare-pill-btn shadow-2xl" role="button" tabindex="0" title="Arrastrar para mover por la pantalla · Clic para abrir mesa">
+      <div class="compare-pill-drag-handle" title="Arrastrar para mover">
+        <span class="material-symbols-outlined text-[16px]">drag_indicator</span>
+      </div>
+      <div class="compare-pill-icon">
+        <span class="material-symbols-outlined text-[20px]">compare_arrows</span>
+      </div>
+      <div class="compare-pill-info">
+        <span class="compare-pill-title">Comparador Normativo</span>
+        <span class="compare-pill-count" id="compare-pill-count">0 seleccionados</span>
+      </div>
+      <span class="material-symbols-outlined compare-pill-arrow text-[18px]">expand_less</span>
+    </div>
+
+    <!-- Ventana Flotante de Comparación -->
+    <div id="article-compare-window" class="compare-window hidden shadow-2xl" role="region" aria-label="Mesa de Comparación Normativa">
+      <!-- Cabecera de la Ventana -->
+      <div class="compare-window-header" id="compare-window-header" title="Arrastrar cabecera para mover por la pantalla">
+        <div class="compare-header-left">
+          <div class="compare-drag-grip" title="Arrastrar mesa de trabajo">
+            <span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+          </div>
+          <div class="compare-header-badge">
+            <span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+          </div>
+          <div>
+            <div class="compare-header-title">Mesa de Comparación</div>
+            <div class="compare-header-subtitle" id="compare-header-subtitle">0 artículos seleccionados</div>
+          </div>
+        </div>
+        <div class="compare-header-actions">
+          <!-- Alternar Modo de Vista: Pestañas vs Paralelo -->
+          <div class="compare-view-modes" role="group" aria-label="Modo de vista">
+            <button type="button" class="compare-mode-btn active" id="btn-compare-mode-tabs" title="Ver un artículo por pestaña">
+              <span class="material-symbols-outlined text-[15px]">tab</span>
+              <span>Pestañas</span>
+            </button>
+            <button type="button" class="compare-mode-btn" id="btn-compare-mode-split" title="Ver artículos en columnas paralelas">
+              <span class="material-symbols-outlined text-[15px]">splitscreen</span>
+              <span>Paralelo</span>
+            </button>
+          </div>
+
+          <!-- Acciones Rápidas -->
+          <button type="button" class="compare-tool-btn" id="btn-copy-comparison" title="Copiar cotejo comparativo">
+            <span class="material-symbols-outlined text-[17px]">content_copy</span>
+          </button>
+          <button type="button" class="compare-tool-btn" id="btn-reset-dock-pos" title="Reanclar en la posición inicial">
+            <span class="material-symbols-outlined text-[17px]">restart_alt</span>
+          </button>
+          <button type="button" class="compare-tool-btn text-rose-400 hover:text-rose-300" id="btn-clear-comparison" title="Vaciar todos los artículos">
+            <span class="material-symbols-outlined text-[17px]">delete_sweep</span>
+          </button>
+          <button type="button" class="compare-tool-btn" id="btn-minimize-comparison" title="Minimizar ventana">
+            <span class="material-symbols-outlined text-[17px]">expand_more</span>
+          </button>
+          <button type="button" class="compare-tool-btn" id="btn-close-comparison" title="Cerrar mesa">
+            <span class="material-symbols-outlined text-[17px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Pestañas (Modo Tabs) -->
+      <div class="compare-tabs-bar custom-scrollbar" id="compare-tabs-bar">
+        <!-- Pestañas dinámicas -->
+      </div>
+
+      <!-- Área de Contenido Principal -->
+      <div class="compare-body-area custom-scrollbar" id="compare-body-area">
+        <!-- Renderizado dinámico de artículos -->
+      </div>
+
+      <!-- Pie de Página de la Ventana -->
+      <div class="compare-window-footer">
+        <span class="compare-footer-hint text-[11px] text-slate-400">
+          💡 Puedes buscar más artículos en LexHub y pulsar «Comparar» para anclarlos aquí.
+        </span>
+        <button type="button" class="btn-copy-compare-summary" id="btn-copy-compare-summary">
+          <span class="material-symbols-outlined text-[15px]">difference</span>
+          <span>Copiar Cotejo Formal</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/study_guides.js"></script>
+  <script src="js/articles_index.js"></script>
+  <script src="js/app.js?v=20260922_rag"></script>
+</body>
+</html>
